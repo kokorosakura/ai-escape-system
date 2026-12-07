@@ -1,0 +1,12 @@
+{
+  "name": "ai-escape-system-cloud",
+  "private": true,
+  "description": "AI智能運算逃生系統 雲端版（Cloudflare Workers + Durable Objects）",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

@@ -1,0 +1,16 @@
+// Cloudflare Workers 設定（雲端版）
+// 本機測試：npx wrangler dev        部署：npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-escape-system",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-10-01",
+  // 前端網頁直接使用專案的 web/ 資料夾（與本機版共用同一份）
+  "assets": { "directory": "../web", "binding": "ASSETS" },
+  "durable_objects": {
+    "bindings": [{ "name": "ENGINE", "class_name": "Engine" }]
+  },
+  // 免費方案需使用 SQLite 型 Durable Object
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Engine"] }],
+  "observability": { "enabled": true }
+}

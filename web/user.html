@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060a11">
+<title>逃生導引｜AI智能運算逃生系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="user">
+  <div class="user-top">
+    <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#022417" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5a1 1 0 0 1 1-1h7"/><path d="M14 12h7m-3-3 3 3-3 3"/><path d="M9 4v16"/></svg></span>
+      <span>逃生導引</span></a>
+    <span class="row" style="gap:6px;flex-wrap:nowrap">
+      <span class="pill" id="conn" data-help="u-conn"><span class="dot"></span><span id="connText">連線中…</span></span>
+      <button class="icon-btn" data-help-toggle title="功能說明" aria-label="功能說明"><i data-i="help"></i></button>
+    </span>
+  </div>
+
+  <div id="alerts" aria-live="assertive" data-help="u-alerts"></div>
+
+  <div class="card loc-card" data-help="u-loc">
+    <span class="loc-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+    <label for="loc" class="muted" style="font-size:13px;white-space:nowrap">目前位置</label>
+    <select id="loc"></select>
+    <button id="btnAcc" title="無障礙路線（避開樓梯）" data-help="u-acc"><i data-i="wheelchair"></i>無障礙</button>
+  </div>
+
+  <section id="dir" class="dir-card" aria-live="assertive" data-help="u-dir">
+    <div class="dir-label">下一步</div>
+    <div class="dir-arrow-wrap">
+      <svg class="dir-arrow" id="arrow" viewBox="-60 -60 120 120" aria-hidden="true">
+        <path d="M0,-52 L40,-6 L14,-6 L14,48 L-14,48 L-14,-6 L-40,-6 Z"/>
+      </svg>
+    </div>
+    <div class="dir-text" id="dirText">正在取得逃生路線…</div>
+    <div class="dir-sub" id="dirSub"></div>
+  </section>
+
+  <div class="stats" data-help="u-stats">
+    <div class="stat accent"><b id="sDist">—</b><span>剩餘距離（公尺）</span></div>
+    <div class="stat"><b id="sEta">—</b><span>預估時間</span></div>
+    <div class="stat"><b id="sExit">—</b><span>目標出口</span></div>
+  </div>
+
+  <div class="card map-card" data-help="u-map">
+    <div id="map"></div>
+  </div>
+
+  <div class="card" data-help="u-steps">
+    <div class="card-head"><h3><i data-i="list"></i>逐步指引</h3><span class="muted" style="font-size:12px">點地圖上的區域可改變位置</span></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+
+  <details class="card" style="margin-top:12px">
+    <summary class="muted">展示用工具</summary>
+    <div class="row" style="margin-top:10px">
+      <label data-help="u-offline"><input type="checkbox" id="simOffline"> 模擬手機斷線（觸發邊緣端降級運算）</label>
+    </div>
+    <p class="muted" style="font-size:13px">此裝置匿名識別碼：<span id="sidText"></span>（不含任何個人資料，僅用於出口分流統計）</p>
+  </details>
+</main>
+
+<nav class="bottom">
+  <div class="row">
+    <button id="btnVoice" data-help="u-voice"><i data-i="volume"></i><span>語音</span></button>
+    <button id="btnAR" class="primary" data-help="u-ar"><i data-i="camera"></i><span>AR 導引</span></button>
+    <button id="btnNext" data-help="u-next"><i data-i="check"></i><span>已到下一點</span></button>
+  </div>
+</nav>
+
+<div id="ar" role="dialog" aria-label="AR 實境導引">
+  <div class="nocam" id="arNoCam"></div>
+  <video id="arVideo" playsinline muted autoplay></video>
+  <div class="ar-floor"><div class="ar-path"></div>
+    <div class="ar-chev" style="animation-delay:0s"></div>
+    <div class="ar-chev" style="animation-delay:.4s"></div>
+    <div class="ar-chev" style="animation-delay:.8s"></div>
+  </div>
+  <svg class="ar-arrow" id="arArrow" viewBox="-60 -60 120 120"><path d="M0,-52 L40,-6 L14,-6 L14,48 L-14,48 L-14,-6 L-40,-6 Z"/></svg>
+  <div class="ar-hud"><div class="dir-text" id="arText"></div><div class="muted" id="arSub"></div></div>
+  <div class="ar-warn" id="arWarn">⚠ 前方接近危險區域，請依箭頭改道</div>
+  <div class="ar-dist" id="arDist"></div>
+  <button class="ar-close" id="arClose">關閉 AR</button>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/map.js"></script>
+<script src="js/map3d.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/user.js"></script>
+</body>
+</html>

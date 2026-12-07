@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050810">
+<title>站務管制後台｜AI智能運算逃生系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-admin" data-help-default="on">
+<header class="appbar"><div class="appbar-in">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#022417" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5a1 1 0 0 1 1-1h7"/><path d="M14 12h7m-3-3 3 3-3 3"/><path d="M9 4v16"/></svg></span>
+    <span>AI智能運算逃生系統<small>台北車站</small></span></a>
+  <nav class="nav"><a href="/">首頁</a><a href="demo.html">展示模式</a><a href="user.html">民眾端</a><a class="active" href="admin.html">管制後台</a><a href="sim.html">模擬實驗</a></nav>
+  <span class="spacer"></span>
+  <span class="pill" id="conn"><span class="dot"></span><span id="connText">連線中…</span></span>
+  <button class="help-btn" data-help-toggle><i data-i="help"></i>功能說明</button>
+</div></header>
+
+<div class="wrap">
+  <div class="page-head">
+    <div><div class="eyebrow"><span class="eb-dot"></span>Operations Console</div><h1 class="grad-title">站務管制後台</h1></div>
+    <p class="muted" style="font-size:13.5px;margin:0">點選 3D 場景中的區域可檢視或設定；開啟「功能說明」後，點任何功能都會說明它的用途</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi k-danger" id="kDangerCard" data-help="a-kpi-danger"><div class="kpi-ic"><i data-i="flame" data-s="20"></i></div><div><b id="kDanger">0</b><span>危險區（自路網剔除）</span></div></div>
+    <div class="kpi k-users" data-help="a-kpi-users"><div class="kpi-ic"><i data-i="users" data-s="20"></i></div><div><b id="kUsers">0</b><span>使用中民眾端（匿名）</span></div></div>
+    <div class="kpi k-elev" data-help="a-kpi-elev"><div class="kpi-ic"><i data-i="elevator" data-s="20"></i></div><div><b id="kElev" style="font-size:18px">—</b><span>電梯狀態</span></div></div>
+    <div class="kpi k-ver" data-help="a-kpi-ver"><div class="kpi-ic"><i data-i="zap" data-s="20"></i></div><div><b id="kVer" style="font-size:18px">—</b><span>狀態版本 / 推播延遲</span></div></div>
+  </div>
+
+  <div class="scenario-grid">
+    <div class="sg-label"><i data-i="sparkles"></i><b>情境預設</b><span>一鍵模擬感測器回報</span></div>
+    <button class="tile t-danger" data-preset="fire" data-help="a-preset-fire"><span class="t-ic"><i data-i="flame" data-s="22"></i></span><span class="t-tx"><b>火災</b><small data-pn="fire">影像＋偵煙＋溫度</small></span></button>
+    <button class="tile t-warn" data-preset="false_alarm" data-help="a-preset-false"><span class="t-ic"><i data-i="smoke" data-s="22"></i></span><span class="t-tx"><b>單一偵煙器誤報</b><small data-pn="false_alarm">只列警戒、不封路</small></span></button>
+    <button class="tile t-danger" data-preset="attack" data-help="a-preset-attack"><span class="t-ic"><i data-i="alert" data-s="22"></i></span><span class="t-tx"><b>攻擊事件</b><small data-pn="attack">影像辨識威脅</small></span></button>
+    <button class="tile t-info" data-preset="crowd" data-help="a-preset-crowd"><span class="t-ic"><i data-i="users" data-s="22"></i></span><span class="t-tx"><b>尖峰人潮</b><small data-pn="crowd">人流密度分流</small></span></button>
+    <div class="sg-tools">
+      <button id="btnReset" data-help="a-reset"><i data-i="reset"></i>重置</button>
+      <button id="btnOffline" data-help="a-offline"><i data-i="wifiOff"></i><span>模擬核心伺服器斷線</span></button>
+      <a href="/api/export/heatmap" target="_blank"><button class="ghost" data-help="a-export"><i data-i="download"></i>去識別化統計匯出</button></a>
+    </div>
+  </div>
+
+  <div class="admin-grid">
+    <div>
+      <div class="card map-panel accent-teal" data-help="a-map">
+        <div id="map"></div>
+        <div class="legend">
+          <span><i style="background:var(--safe)"></i>出口 / 指引流向 / 預覽路線</span>
+          <span><i style="background:var(--danger)"></i>危險（自路網剔除）</span>
+          <span><i style="background:var(--warning)"></i>警戒</span>
+          <span><i style="background:var(--buffer)"></i>緩衝區（自動）</span>
+          <span><i style="background:var(--info)"></i>人流密度</span>
+          <span><i style="background:var(--stairs)"></i>樓梯 / 電扶梯</span>
+          <span><i style="background:var(--elev)"></i>電梯 / 待援區</span>
+          <span id="modelCredit" style="margin-left:auto"></span>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="card accent-blue" data-help="a-pv">
+          <div class="card-head"><h3><i data-i="route"></i>路線預覽</h3></div>
+          <div class="row">
+            <select id="pvFrom" style="flex:1;min-width:0"></select>
+            <select id="pvMode"><option value="normal">一般</option><option value="accessible">無障礙</option></select>
+            <button id="btnPv" class="primary">計算</button>
+          </div>
+          <div id="pvOut" class="pv-out muted">選擇起點後按「計算」，路線會顯示在地圖上。</div>
+        </div>
+        <div class="card accent-green" data-help="a-exitload">
+          <div class="card-head"><h3><i data-i="chart"></i>出口負載（分流）</h3><span class="muted" style="font-size:12px">導引中人數</span></div>
+          <div id="exitLoad"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side-sticky">
+      <div class="card accent-violet" data-help="a-sel">
+        <div class="card-head"><h3><i data-i="eye"></i><span id="selTitle">節點檢視</span></h3></div>
+        <div id="selInfo"><div class="sel-empty"><span class="ic"><i data-i="target"></i></span>點選地圖上的區域後，可設定危險狀態或送出模擬感測資料。</div></div>
+        <div id="selCtl" style="display:none">
+          <div class="hz-btns">
+            <button class="danger" data-hz="danger:fire"><i data-i="flame"></i>設為火災</button>
+            <button class="danger" data-hz="danger:threat"><i data-i="alert"></i>設為威脅</button>
+            <button class="warn" data-hz="warning:smoke"><i data-i="smoke"></i>設為警戒</button>
+            <button data-hz="clear"><i data-i="check"></i>人工解除</button>
+            <button data-hz="auto" style="grid-column:1/-1"><i data-i="reset"></i>交回感測器判定</button>
+          </div>
+          <div class="subhead" data-help="a-sensor">模擬感測資料</div>
+          <div data-help="a-sensor">
+            <label class="field">影像-火焰<input type="range" id="fFire" min="0" max="1" step="0.01" value="0"><output></output></label>
+            <label class="field">影像-煙霧<input type="range" id="fSmokeCam" min="0" max="1" step="0.01" value="0"><output></output></label>
+            <label class="field">影像-威脅<input type="range" id="fThreat" min="0" max="1" step="0.01" value="0"><output></output></label>
+            <label class="field">影像-人數<input type="range" id="fPeople" min="0" max="400" step="5" value="0"><output></output></label>
+            <label class="field">偵煙 %/m<input type="range" id="fObs" min="0" max="15" step="0.5" value="0"><output></output></label>
+            <label class="field">溫度 °C<input type="range" id="fTemp" min="15" max="100" step="1" value="25"><output></output></label>
+            <button class="primary" id="btnSend" style="width:100%;margin-top:10px">送出感測資料（融合判定）</button>
+          </div>
+        </div>
+      </div>
+      <div class="card accent-amber" data-help="a-log">
+        <div class="card-head"><h3><i data-i="list"></i>事件紀錄</h3><span class="muted" style="font-size:12px">最新 40 筆</span></div>
+        <div class="log" id="log"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/map.js"></script>
+<script src="js/map3d.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

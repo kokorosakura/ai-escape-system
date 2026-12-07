@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050810">
+<title>疏散模擬實驗｜AI智能運算逃生系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-sim" data-help-default="on">
+<header class="appbar"><div class="appbar-in">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#022417" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5a1 1 0 0 1 1-1h7"/><path d="M14 12h7m-3-3 3 3-3 3"/><path d="M9 4v16"/></svg></span>
+    <span>AI智能運算逃生系統<small>台北車站</small></span></a>
+  <nav class="nav"><a href="/">首頁</a><a href="demo.html">展示模式</a><a href="user.html">民眾端</a><a href="admin.html">管制後台</a><a class="active" href="sim.html">模擬實驗</a></nav>
+  <span class="spacer"></span>
+  <button class="help-btn" data-help-toggle><i data-i="help"></i>功能說明</button>
+</div></header>
+
+<div class="wrap">
+  <div class="page-head">
+    <div><div class="eyebrow"><span class="eb-dot"></span>Agent-based Simulation</div><h1 class="grad-title">疏散模擬：傳統靜態指引 vs. AI 動態指引</h1></div>
+  </div>
+  <p class="muted" style="margin:-6px 0 16px;font-size:14px;max-width:900px">代理人模型（時間步長 0.5 秒）。傳統組依固定標示走最近出口，走到危險點旁才發現並停頓 8 秒改道；動態組每 2 秒依危險區、人流密度與出口負載重新規劃。</p>
+
+  <div class="card sim-ctl">
+    <label class="f" data-help="s-sc">情境<select id="sc" style="min-width:220px"></select></label>
+    <label class="f">人數<input type="number" id="agents" value="400" min="50" max="1500" step="50" style="width:100px"></label>
+    <label class="f">亂數種子<input type="number" id="seed" value="7" style="width:90px"></label>
+    <label class="f">播放速度<select id="speed"><option value="1">1×</option><option value="4" selected>4×</option><option value="10">10×</option></select></label>
+    <button class="primary" id="run" data-help="s-run"><i data-i="play"></i>執行並播放</button>
+    <button id="cmp" data-help="s-cmp"><i data-i="chart"></i>重複 5 次統計</button>
+    <div class="clock"><span class="muted" style="font-size:12px;font-weight:700">模擬時間</span><b id="clock">t = 0 s</b></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card sim-pane" data-help="s-run">
+      <div class="card-head"><div class="who"><i style="background:#94a3b8"></i><h3 style="margin:0">傳統靜態指引</h3></div><span class="remain" id="remT">—</span></div>
+      <div id="mapT"></div>
+    </div>
+    <div class="card sim-pane" data-help="s-run">
+      <div class="card-head"><div class="who"><i style="background:var(--safe)"></i><h3 style="margin:0">AI 動態指引</h3></div><span class="remain" id="remD">—</span></div>
+      <div id="mapD"></div>
+    </div>
+  </div>
+
+  <div class="card accent-amber" style="margin-top:14px" data-help="s-result">
+    <div class="card-head"><h3><i data-i="chart"></i>實驗結果</h3></div>
+    <div id="result" class="muted">尚未執行。選擇情境後按「執行並播放」。</div>
+    <svg id="chart" style="width:100%;height:auto;margin-top:16px;display:none"></svg>
+  </div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/map.js"></script>
+<script src="js/map3d.js"></script>
+<script src="js/simulation.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/sim.js"></script>
+</body>
+</html>

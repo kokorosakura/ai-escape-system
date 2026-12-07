@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050810">
+<title>展示模式｜AI智能運算逃生系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-demo">
+<header class="appbar"><div class="appbar-in">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#022417" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5a1 1 0 0 1 1-1h7"/><path d="M14 12h7m-3-3 3 3-3 3"/><path d="M9 4v16"/></svg></span>
+    <span>AI智能運算逃生系統<small>台北車站</small></span></a>
+  <nav class="nav"><a href="/">首頁</a><a class="active" href="demo.html">展示模式</a><a href="user.html">民眾端</a><a href="admin.html">管制後台</a><a href="sim.html">模擬實驗</a></nav>
+  <span class="spacer"></span>
+  <span class="pill" id="conn"><span class="dot"></span><span id="connText">連線中…</span></span>
+</div></header>
+
+<main class="demo">
+  <section class="demo-stage">
+    <div class="phone-wrap" id="phoneWrap">
+      <div class="phone" id="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-btn b1"></div><div class="phone-btn b2"></div><div class="phone-btn b3"></div>
+        <iframe id="phoneFrame" src="user.html?embed=1&amp;loc=AREA_B3_R_CONCOURSE_NORTH" title="民眾端手機畫面" allow="camera; microphone; accelerometer; gyroscope; magnetometer"></iframe>
+      </div>
+    </div>
+    <p class="stage-cap"><i data-i="phone"></i>這是民眾手機上的實際畫面，可以直接點按操作</p>
+  </section>
+
+  <section class="demo-panel">
+    <div class="dp-head">
+      <div>
+        <div class="eyebrow"><span class="eb-dot"></span>Live Demo</div>
+        <h1 class="grad-title">手機逃生導引・展示說明</h1>
+      </div>
+      <div class="dp-status" id="liveChips"></div>
+    </div>
+
+    <div class="card narr accent-teal" id="narr">
+      <div class="narr-tag" id="narrTag">展示步驟</div>
+      <div class="narr-body" id="narrBody"></div>
+    </div>
+
+    <div class="dp-grid">
+      <div class="card script accent-violet">
+        <div class="card-head"><h3><i data-i="presentation"></i>展示腳本</h3><span class="muted" style="font-size:12px">依序點選，或用鍵盤 ← →</span></div>
+        <ol class="steps-list" id="stepsList"></ol>
+        <div class="script-nav">
+          <button id="prevStep"><i data-i="arrowL"></i>上一步</button>
+          <button id="nextStep" class="primary">下一步<i data-i="arrowR"></i></button>
+        </div>
+      </div>
+      <div class="card feed accent-amber">
+        <div class="card-head"><h3><i data-i="activity"></i>手機端即時事件</h3><span class="muted" style="font-size:12px">系統自動解說</span></div>
+        <div class="feed-list" id="feed"><div class="muted" style="font-size:13px">手機畫面發生變化時（警報、改道、斷線…），這裡會即時說明發生了什麼。</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/ui.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>

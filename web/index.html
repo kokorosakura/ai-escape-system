@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050810">
+<title>AI智能運算逃生系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="appbar"><div class="appbar-in">
+  <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#022417" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5a1 1 0 0 1 1-1h7"/><path d="M14 12h7m-3-3 3 3-3 3"/><path d="M9 4v16"/></svg></span>
+    <span>AI智能運算逃生系統<small>台北車站</small></span></a>
+  <nav class="nav"><a class="active" href="/">首頁</a><a href="demo.html">展示模式</a><a href="user.html">民眾端</a><a href="admin.html">管制後台</a><a href="sim.html">模擬實驗</a></nav>
+  <span class="spacer"></span>
+  <span class="pill" id="conn"><span class="dot"></span><span id="connText">連線中…</span></span>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="eb-dot"></span>Smart Evacuation · 台北車站</div>
+      <h1>地下車站的<br><em>即時動態逃生導引</em></h1>
+      <p class="lead">融合影像辨識、偵煙與溫度感測，即時判定危險區域，以動態路徑演算法為每位旅客計算最安全的出口，並依各出口人潮自動分流。網路中斷時，手機也能自行計算路線。</p>
+      <div class="cta">
+        <a href="demo.html"><button class="primary big"><i data-i="presentation"></i>進入展示模式</button></a>
+        <a href="user.html"><button><i data-i="phone"></i>民眾端</button></a>
+        <a href="admin.html"><button><i data-i="console"></i>管制後台</button></a>
+        <a href="sim.html"><button class="ghost"><i data-i="flask"></i>疏散模擬</button></a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">多感測器融合</span><span class="badge">動態 Dijkstra</span><span class="badge">出口負載分流</span>
+        <span class="badge">無障礙／待援</span><span class="badge">邊緣運算降級</span><span class="badge">k-匿名統計</span>
+      </div>
+    </div>
+    <div class="card hero-map">
+      <div id="heroMap"></div>
+      <div class="legend">
+        <span><i style="background:var(--safe)"></i>出口 / 指引流向</span>
+        <span><i style="background:var(--danger)"></i>危險區</span>
+        <span><i style="background:var(--warning)"></i>警戒</span>
+        <span><i style="background:var(--elev)"></i>電梯 / 待援區</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-cards">
+    <a href="demo.html"><div class="card hc hc-demo">
+      <div class="ic"><i data-i="presentation" data-s="24"></i></div>
+      <h2>展示模式</h2>
+      <p class="muted">左邊是可以直接操作的手機畫面，右邊是逐步展示腳本與說明；點手機上任何功能，旁邊就會解說它能做什麼、背後怎麼運作。</p>
+      <div class="go">開始展示 <i data-i="arrowR"></i></div>
+    </div></a>
+    <a href="user.html"><div class="card hc hc-user">
+      <div class="ic"><i data-i="phone" data-s="24"></i></div>
+      <h2>民眾端逃生導引</h2>
+      <p class="muted">免下載網頁。即時最佳安全路線、3D 路線圖、方向箭頭、AR 相機導引、語音與震動、無障礙路線；斷線時自動改用手機本機運算。</p>
+      <div class="go">開啟 <i data-i="arrowR"></i></div>
+    </div></a>
+    <a href="admin.html"><div class="card hc hc-admin">
+      <div class="ic"><i data-i="console" data-s="24"></i></div>
+      <h2>站務管制後台</h2>
+      <p class="muted">3D 數位分身即時呈現感測融合結果、危險區與全站指引流向；可人工設定危險區、監看出口負載與事件紀錄、匯出去識別化資料。</p>
+      <div class="go">開啟 <i data-i="arrowR"></i></div>
+    </div></a>
+    <a href="sim.html"><div class="card hc hc-sim">
+      <div class="ic"><i data-i="flask" data-s="24"></i></div>
+      <h2>疏散模擬實驗</h2>
+      <p class="muted">以代理人模型並排比較「傳統靜態逃生指引」與「AI 動態指引」的疏散時間、煙霧暴露量與出口分流。</p>
+      <div class="go">開啟 <i data-i="arrowR"></i></div>
+    </div></a>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-head"><h3>三層降級機制</h3><span class="muted" style="font-size:13px">任何一層失效，導引都不中斷</span></div>
+    <div class="fallback">
+      <div><span class="lv">L0</span><b>伺服器即時運算</b>含出口負載分流</div>
+      <div><span class="lv">L1</span><b>邊緣運算</b>手機以最後狀態本機計算</div>
+      <div><span class="lv">L2</span><b>最後有效路徑</b>顯示最後一次成功的路線</div>
+      <div><span class="lv">L3</span><b>靜態指引</b>依現場出口標示與站務人員</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-head"><h3>柱位 QR Code 定位連結</h3></div>
+    <p class="muted" style="margin-top:-4px;font-size:14px">實際導入時，將下列網址印成 QR Code 張貼於各柱位與逃生指示燈旁；民眾掃描即完成室內定位，不需 GPS、也不需額外硬體。</p>
+    <div class="loc-links" id="locs"></div>
+  </div>
+
+  <div class="footer">114 學年度第 2 學期 資訊管理學系專題 B04 組｜場域內部使用之輔助系統，不直接串接公部門通報</div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/map.js"></script>
+<script src="js/map3d.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  let map;
+  try { map = await (await fetch("/api/map")).json(); } catch (e) { $("connText").textContent = "無法連線"; $("conn").className = "pill down"; return; }
+  const graph = EscapeGraph.buildGraph(map);
+  const box = $("locs");
+  // 依樓層（由上往下）列出地下各區域的定位連結
+  (map.meta.levels || []).slice().reverse().filter(l => l.id !== "G").forEach(lv => {
+    const ns = map.nodes.filter(n => n.type !== "exit" && n.level === lv.id);
+    if (!ns.length) return;
+    const h = document.createElement("div"); h.className = "grp"; h.textContent = `${lv.id} ${lv.short || lv.name}`; box.appendChild(h);
+    ns.forEach(n => {
+      const a = document.createElement("a");
+      a.href = "user.html?loc=" + encodeURIComponent(n.id);
+      a.innerHTML = `<b>${n.code || n.id}</b>${n.name}`;
+      box.appendChild(a);
+    });
+  });
+  document.querySelectorAll(".brand small").forEach(s => { s.textContent = map.meta.name; });
+  const view = EscapeMapView.create($("heroMap"), map, { autoRotate: true, cameras: ["overview", "top"], labels: false });
+  let version = 0;
+  for (;;) {
+    try {
+      const r = await fetch(`/api/state?since=${version}&wait=15`, { cache: "no-store" });
+      if (r.status === 503) { $("conn").className = "pill edge"; $("connText").textContent = "核心伺服器斷線模擬中"; await new Promise(r => setTimeout(r, 3000)); continue; }
+      const s = await r.json(); version = s.version;
+      const dangers = Object.values(s.hazards).filter(h => h.level === "danger").length;
+      $("conn").className = "pill " + (dangers ? "down" : "ok");
+      $("connText").textContent = dangers ? `緊急狀態｜${dangers} 處危險區` : "站體狀態正常";
+      view.update({ state: s, levels: EscapeGraph.nodeLevels(graph, s.hazards), flow: EscapeGraph.solve(graph, s, "normal").nxt, labels: false });
+    } catch (e) { $("conn").className = "pill down"; $("connText").textContent = "無法連線"; await new Promise(r => setTimeout(r, 3000)); }
+  }
+})();
+</script>
+</body>
+</html>

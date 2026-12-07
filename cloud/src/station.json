@@ -1,0 +1,3365 @@
+{
+ "meta": {
+  "map_id": "taipei-main-station",
+  "name": "台北車站",
+  "width": 358.0,
+  "height": 147.0,
+  "north_deg": 0,
+  "levels": [
+   {
+    "id": "B4",
+    "name": "淡水信義線月台",
+    "short": "淡水信義線月台",
+    "elevation": -24.0,
+    "model_group": "B4"
+   },
+   {
+    "id": "B3",
+    "name": "板南線月台／淡水信義線大廳",
+    "short": "板南線月台",
+    "elevation": -18.0,
+    "model_group": "B3"
+   },
+   {
+    "id": "B2",
+    "name": "板南線大廳",
+    "short": "板南線大廳",
+    "elevation": -12.0,
+    "model_group": "B2"
+   },
+   {
+    "id": "B1",
+    "name": "地下連通層",
+    "short": "連通層",
+    "elevation": -6.0,
+    "model_group": "B1"
+   },
+   {
+    "id": "G",
+    "name": "地面層",
+    "short": "地面",
+    "elevation": 0.0,
+    "model_group": "GROUND"
+   }
+  ],
+  "origin": [
+   -271.2,
+   -63
+  ],
+  "model": {
+   "url": "models/taipei_station.glb",
+   "credit": "3D 模型與拓樸：SafePath（本組組員製作）"
+  },
+  "default_loc": "AREA_B3_BL_PLATFORM",
+  "default_floor": "B1",
+  "disclaimer": "本拓樸為依據公開導覽資料建立之簡化示意路徑，並非實際消防疏散路線。",
+  "presets": {
+   "fire": [
+    [
+     "AREA_B2_CONCOURSE",
+     "camera",
+     {
+      "fire_conf": 0.86,
+      "smoke_conf": 0.7,
+      "person_count": 60
+     }
+    ],
+    [
+     "AREA_B2_CONCOURSE",
+     "smoke",
+     {
+      "obscuration": 9.5
+     }
+    ],
+    [
+     "AREA_B2_CONCOURSE",
+     "temp",
+     {
+      "celsius": 78
+     }
+    ]
+   ],
+   "false_alarm": [
+    [
+     "AREA_B1_K_MALL",
+     "smoke",
+     {
+      "obscuration": 12
+     }
+    ]
+   ],
+   "attack": [
+    [
+     "AREA_B1_CORE",
+     "camera",
+     {
+      "threat_conf": 0.92,
+      "person_count": 120
+     }
+    ]
+   ],
+   "crowd": [
+    [
+     "AREA_B3_BL_PLATFORM",
+     "camera",
+     {
+      "person_count": 900
+     }
+    ],
+    [
+     "AREA_B1_CORE",
+     "camera",
+     {
+      "person_count": 2500
+     }
+    ],
+    [
+     "JUNCTION_B2_WEST",
+     "camera",
+     {
+      "person_count": 300
+     }
+    ]
+   ]
+  },
+  "preset_names": {
+   "fire": "板南線 B2 大廳火災",
+   "false_alarm": "K 區地下街單一偵煙器誤報",
+   "attack": "B1 台鐵穿堂攻擊事件",
+   "crowd": "尖峰人潮（月台／穿堂）"
+  },
+  "scenarios": {
+   "fire_b2_concourse": {
+    "name": "情境一：板南線 B2 大廳中央火災，60 秒後濃煙蔓延至大廳東側",
+    "timeline": [
+     [
+      0,
+      "AREA_B2_CONCOURSE",
+      "danger",
+      "fire"
+     ],
+     [
+      60,
+      "JUNCTION_B2_EAST",
+      "danger",
+      "smoke"
+     ]
+    ],
+    "fire": true,
+    "agents": 500
+   },
+   "attack_b1_core": {
+    "name": "情境二：B1 台鐵／高鐵穿堂核心發生隨機攻擊事件",
+    "timeline": [
+     [
+      0,
+      "AREA_B1_CORE",
+      "danger",
+      "threat"
+     ]
+    ],
+    "fire": false,
+    "agents": 500
+   },
+   "peak_exit_closed": {
+    "name": "情境三：尖峰人潮，M1／M2 出口下方（Y 區東端）起火封閉",
+    "timeline": [
+     [
+      0,
+      "JUNCTION_B1_Y_R",
+      "danger",
+      "fire"
+     ]
+    ],
+    "fire": true,
+    "agents": 800
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "AREA_B1_CORE",
+   "code": "B1_CORE",
+   "name": "B1 台鐵／高鐵穿堂核心",
+   "label": "B1 台鐵／高鐵穿堂核心（站體下方，南北向通道連接北門與南門）",
+   "x": 271.2,
+   "y": 63.0,
+   "level": "B1",
+   "type": "concourse",
+   "kind": "core",
+   "area": 2088,
+   "size": [
+    58,
+    36
+   ]
+  },
+  {
+   "id": "PASSAGE_B1_NORTH_01",
+   "code": "B1_NORTH_01",
+   "name": "B1 北側連通道 1",
+   "label": "B1 北側連通道 1（台鐵北一／北二門 → Y 區）",
+   "x": 265.2,
+   "y": 32.6,
+   "level": "B1",
+   "type": "passage",
+   "kind": "passage",
+   "area": 64.8,
+   "size": [
+    5.4,
+    12.0
+   ]
+  },
+  {
+   "id": "PASSAGE_B1_NORTH_02",
+   "code": "B1_NORTH_02",
+   "name": "B1 北側連通道 2",
+   "label": "B1 北側連通道 2（台鐵北三門 → Y 區）",
+   "x": 277.2,
+   "y": 32.6,
+   "level": "B1",
+   "type": "passage",
+   "kind": "passage",
+   "area": 64.8,
+   "size": [
+    5.4,
+    12.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y_WEST",
+   "code": "B1_Y_WEST",
+   "name": "Y 區地下街西段交會點",
+   "label": "Y 區地下街西段交會點（Y13 附近）",
+   "x": 183.2,
+   "y": 35,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 86.4,
+   "size": [
+    7.2,
+    12.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y_EAST",
+   "code": "B1_Y_EAST",
+   "name": "Y 區地下街東段交會點",
+   "label": "Y 區地下街東段交會點（Y8 附近）",
+   "x": 242.2,
+   "y": 32,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 86.4,
+   "size": [
+    7.2,
+    12.0
+   ]
+  },
+  {
+   "id": "PASSAGE_B1_Y_WEST",
+   "code": "B1_Y_WEST",
+   "name": "Y 區地下街西段",
+   "label": "Y 區地下街西段（Y13–Y28，往 A1／北門）",
+   "x": 115.2,
+   "y": 35,
+   "level": "B1",
+   "type": "passage",
+   "kind": "passage",
+   "area": 48,
+   "size": [
+    8,
+    6
+   ]
+  },
+  {
+   "id": "PASSAGE_B1_Y_EAST",
+   "code": "B1_Y_EAST",
+   "name": "Y 區地下街東段",
+   "label": "Y 區地下街東段（Y1–Y8，往 R 區／轉運站／M1 M2）",
+   "x": 277.2,
+   "y": 29,
+   "level": "B1",
+   "type": "passage",
+   "kind": "passage",
+   "area": 48,
+   "size": [
+    8,
+    6
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y_R",
+   "code": "B1_Y_R",
+   "name": "Y 區東端／R 區／M1 M2 交會點",
+   "label": "Y 區東端／R 區／M1 M2 交會點（Y1–Y2U）",
+   "x": 308.2,
+   "y": 25,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 86.4,
+   "size": [
+    7.2,
+    12.0
+   ]
+  },
+  {
+   "id": "PASSAGE_B1_SOUTH_01",
+   "code": "B1_SOUTH_01",
+   "name": "B1 南側連通道 1",
+   "label": "B1 南側連通道 1（台鐵南一／南二門 → K 區）",
+   "x": 265.2,
+   "y": 93.4,
+   "level": "B1",
+   "type": "passage",
+   "kind": "passage",
+   "area": 64.8,
+   "size": [
+    5.4,
+    12.0
+   ]
+  },
+  {
+   "id": "PASSAGE_B1_SOUTH_02",
+   "code": "B1_SOUTH_02",
+   "name": "B1 南側連通道 2",
+   "label": "B1 南側連通道 2（台鐵南三門 → K 區）",
+   "x": 277.2,
+   "y": 93.4,
+   "level": "B1",
+   "type": "passage",
+   "kind": "passage",
+   "area": 64.8,
+   "size": [
+    5.4,
+    12.0
+   ]
+  },
+  {
+   "id": "AREA_B1_K_MALL",
+   "code": "B1_K_MALL",
+   "name": "K 區地下街",
+   "label": "K 區地下街（K1–K8，站體南側東西向）",
+   "x": 271.2,
+   "y": 104.8,
+   "level": "B1",
+   "type": "concourse",
+   "kind": "area",
+   "area": 291.6,
+   "size": [
+    32.4,
+    9.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_K_WEST",
+   "code": "B1_K_WEST",
+   "name": "K 區西端／Z 區交會點",
+   "label": "K 區西端／Z 區交會點（K9–K12 → Z1）",
+   "x": 254.7,
+   "y": 104.8,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 86.4,
+   "size": [
+    7.2,
+    12.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_K_EAST",
+   "code": "B1_K_EAST",
+   "name": "K 區東端／捷運 B1 交會點",
+   "label": "K 區東端／捷運 B1 交會點（K7 → M4/M5）",
+   "x": 287.7,
+   "y": 104.8,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 86.4,
+   "size": [
+    7.2,
+    12.0
+   ]
+  },
+  {
+   "id": "PASSAGE_B1_Z",
+   "code": "B1_Z",
+   "name": "Z 區站前地下街",
+   "label": "Z 區站前地下街（Z1–Z10，往新光三越）",
+   "x": 217.2,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "passage",
+   "area": 48,
+   "size": [
+    8,
+    6
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_MRT_WEST",
+   "code": "B1_MRT_WEST",
+   "name": "捷運 B1 西側交會點",
+   "label": "捷運 B1 西側交會點（M4／M5 之間，4、5 號電梯）",
+   "x": 275.7,
+   "y": 120.0,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 81.0,
+   "size": [
+    9.0,
+    9.0
+   ]
+  },
+  {
+   "id": "PASSAGE_B1_MRT",
+   "code": "B1_MRT",
+   "name": "捷運 B1 連通道",
+   "label": "捷運 B1 連通道（忠孝西路下方東西向）",
+   "x": 285.45,
+   "y": 120.0,
+   "level": "B1",
+   "type": "passage",
+   "kind": "passage",
+   "area": 129.6,
+   "size": [
+    14.4,
+    9.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_MRT_EAST",
+   "code": "B1_MRT_EAST",
+   "name": "捷運 B1 東側交會點",
+   "label": "捷運 B1 東側交會點（M3／M7／M8，7 號電梯）",
+   "x": 295.2,
+   "y": 120.0,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 81.0,
+   "size": [
+    9.0,
+    9.0
+   ]
+  },
+  {
+   "id": "LINK_Y_MALL",
+   "code": "Y_MALL",
+   "name": "往台北地下街 Y 區西端",
+   "label": "往台北地下街 Y 區西端（Y28／北門站方向）",
+   "x": 21.2,
+   "y": 34,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 86.4,
+   "size": [
+    7.2,
+    12.0
+   ]
+  },
+  {
+   "id": "LINK_AIRPORT_MRT",
+   "code": "AIRPORT_MRT",
+   "name": "往桃園機場捷運 A1",
+   "label": "往桃園機場捷運 A1（經 Y 區／台鐵高鐵 B1 層）",
+   "x": 161.2,
+   "y": 47,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 64.8,
+   "size": [
+    7.2,
+    9.0
+   ]
+  },
+  {
+   "id": "LINK_R_MALL",
+   "code": "R_MALL",
+   "name": "往中山地下街 R 區／台北轉運站",
+   "label": "往中山地下街 R 區／台北轉運站（東北）",
+   "x": 317.2,
+   "y": 12,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 86.4,
+   "size": [
+    7.2,
+    12.0
+   ]
+  },
+  {
+   "id": "LINK_Z_MALL",
+   "code": "Z_MALL",
+   "name": "往站前地下街 Z 區西端",
+   "label": "往站前地下街 Z 區西端（Z9–Z10）",
+   "x": 128.2,
+   "y": 123,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 64.8,
+   "size": [
+    7.2,
+    9.0
+   ]
+  },
+  {
+   "id": "LINK_K_MALL",
+   "code": "K_MALL",
+   "name": "K 區地下街延伸",
+   "label": "K 區地下街延伸（K9–K12 商店段）",
+   "x": 244.2,
+   "y": 104.8,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 64.8,
+   "size": [
+    7.2,
+    9.0
+   ]
+  },
+  {
+   "id": "LINK_TRA_HSR",
+   "code": "TRA_HSR",
+   "name": "往台鐵／高鐵站體",
+   "label": "往台鐵／高鐵站體（B1 售票、閘門、月台）",
+   "x": 271.2,
+   "y": 44.0,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 43.2,
+   "size": [
+    7.2,
+    6.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B2_WEST",
+   "code": "B2_WEST",
+   "name": "B2 板南線大廳西側",
+   "label": "B2 板南線大廳西側（4 號電梯、西側電扶梯）",
+   "x": 266.7,
+   "y": 120.0,
+   "level": "B2",
+   "type": "passage",
+   "kind": "junction",
+   "area": 162.0,
+   "size": [
+    10.8,
+    15.0
+   ]
+  },
+  {
+   "id": "AREA_B2_CONCOURSE",
+   "code": "B2_CONCOURSE",
+   "name": "B2 板南線大廳中央",
+   "label": "B2 板南線大廳中央（閘門、1、6 號電梯）",
+   "x": 280.2,
+   "y": 120.0,
+   "level": "B2",
+   "type": "concourse",
+   "kind": "core",
+   "area": 270.0,
+   "size": [
+    18.0,
+    15.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B2_EAST",
+   "code": "B2_EAST",
+   "name": "B2 板南線大廳東側",
+   "label": "B2 板南線大廳東側（7 號電梯）",
+   "x": 293.7,
+   "y": 120.0,
+   "level": "B2",
+   "type": "passage",
+   "kind": "junction",
+   "area": 162.0,
+   "size": [
+    10.8,
+    15.0
+   ]
+  },
+  {
+   "id": "PASSAGE_B2_R",
+   "code": "B2_R",
+   "name": "B2 往淡水信義線側通道",
+   "label": "B2 往淡水信義線側通道（3 號電梯／電扶梯豎井旁）",
+   "x": 304.2,
+   "y": 108.6,
+   "level": "B2",
+   "type": "passage",
+   "kind": "passage",
+   "area": 172.8,
+   "size": [
+    7.2,
+    24.0
+   ]
+  },
+  {
+   "id": "AREA_B3_BL_PLATFORM",
+   "code": "B3_BL_PLATFORM",
+   "name": "B3 板南線月台",
+   "label": "B3 板南線月台（島式，東西向）",
+   "x": 275.7,
+   "y": 120.0,
+   "level": "B3",
+   "type": "platform",
+   "kind": "area",
+   "area": 702.0,
+   "size": [
+    46.8,
+    15.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B3_BL_EAST",
+   "code": "B3_BL_EAST",
+   "name": "板南線月台東端",
+   "label": "板南線月台東端（往轉乘穿堂）",
+   "x": 298.2,
+   "y": 120.0,
+   "level": "B3",
+   "type": "passage",
+   "kind": "junction",
+   "area": 108.0,
+   "size": [
+    7.2,
+    15.0
+   ]
+  },
+  {
+   "id": "AREA_B3_TRANSFER",
+   "code": "B3_TRANSFER",
+   "name": "B3 轉乘穿堂",
+   "label": "B3 轉乘穿堂（板南線月台 ↔ 淡水信義線大廳）",
+   "x": 304.2,
+   "y": 120.0,
+   "level": "B3",
+   "type": "concourse",
+   "kind": "area",
+   "area": 108.0,
+   "size": [
+    7.2,
+    15.0
+   ]
+  },
+  {
+   "id": "AREA_B3_R_CONCOURSE_SOUTH",
+   "code": "B3_R_CONCOURSE_SOUTH",
+   "name": "B3 淡水信義線大廳南段",
+   "label": "B3 淡水信義線大廳南段（閘門、2 號電梯）",
+   "x": 304.2,
+   "y": 89.6,
+   "level": "B3",
+   "type": "concourse",
+   "kind": "area",
+   "area": 270.0,
+   "size": [
+    9.0,
+    30.0
+   ]
+  },
+  {
+   "id": "AREA_B3_R_CONCOURSE_NORTH",
+   "code": "B3_R_CONCOURSE_NORTH",
+   "name": "B3 淡水信義線大廳北段",
+   "label": "B3 淡水信義線大廳北段（3 號電梯、高鐵／台鐵轉乘區）",
+   "x": 304.2,
+   "y": 51.6,
+   "level": "B3",
+   "type": "concourse",
+   "kind": "area",
+   "area": 270.0,
+   "size": [
+    9.0,
+    30.0
+   ]
+  },
+  {
+   "id": "LINK_TRA_HSR_B3",
+   "code": "TRA_HSR_B3",
+   "name": "B3 高鐵／台鐵轉乘區",
+   "label": "B3 高鐵／台鐵轉乘區（往台鐵高鐵月台層）",
+   "x": 296.7,
+   "y": 51.6,
+   "level": "B3",
+   "type": "link",
+   "kind": "external_link",
+   "area": 64.8,
+   "size": [
+    7.2,
+    9.0
+   ]
+  },
+  {
+   "id": "AREA_B4_R_PLATFORM",
+   "code": "B4_R_PLATFORM",
+   "name": "B4 淡水信義線月台",
+   "label": "B4 淡水信義線月台（島式，南北向）",
+   "x": 304.2,
+   "y": 78.2,
+   "level": "B4",
+   "type": "platform",
+   "kind": "area",
+   "area": 756.0,
+   "size": [
+    9.0,
+    84.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B4_R_SOUTH",
+   "code": "B4_R_SOUTH",
+   "name": "淡水信義線月台南端",
+   "label": "淡水信義線月台南端（1 號電梯到達「2 號月臺南側」）",
+   "x": 304.2,
+   "y": 112.4,
+   "level": "B4",
+   "type": "passage",
+   "kind": "junction",
+   "area": 108.0,
+   "size": [
+    9.0,
+    12.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B4_R_CENTER",
+   "code": "B4_R_CENTER",
+   "name": "淡水信義線月台中央",
+   "label": "淡水信義線月台中央（2 號電梯、電扶梯）",
+   "x": 304.2,
+   "y": 78.2,
+   "level": "B4",
+   "type": "passage",
+   "kind": "junction",
+   "area": 108.0,
+   "size": [
+    9.0,
+    12.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B4_R_NORTH",
+   "code": "B4_R_NORTH",
+   "name": "淡水信義線月台北端",
+   "label": "淡水信義線月台北端",
+   "x": 304.2,
+   "y": 40.2,
+   "level": "B4",
+   "type": "passage",
+   "kind": "junction",
+   "area": 108.0,
+   "size": [
+    9.0,
+    12.0
+   ]
+  },
+  {
+   "id": "EXIT_M1",
+   "code": "M1",
+   "name": "M1 台鐵台北車站北一門旁",
+   "label": "M1 台鐵台北車站北一門旁（市民大道側）",
+   "x": 307.2,
+   "y": 34.2,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 27.0,
+   "size": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "EXIT_M2",
+   "code": "M2",
+   "name": "M2 市民大道1段209號對面",
+   "label": "M2 市民大道1段209號對面（近國父史蹟紀念館）",
+   "x": 325.2,
+   "y": 32.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 27.0,
+   "size": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "EXIT_M3",
+   "code": "M3",
+   "name": "M3 忠孝西路北側／天成飯店側",
+   "label": "M3 忠孝西路北側／天成飯店側",
+   "x": 314.4,
+   "y": 113.4,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 27.0,
+   "size": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "EXIT_M4",
+   "code": "M4",
+   "name": "M4 忠孝西路1段38號對面",
+   "label": "M4 忠孝西路1段38號對面（北側，靠台鐵）",
+   "x": 285.2,
+   "y": 110.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 27.0,
+   "size": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "EXIT_M5",
+   "code": "M5",
+   "name": "M5 忠孝西路北側／站前廣場",
+   "label": "M5 忠孝西路北側／站前廣場",
+   "x": 254.4,
+   "y": 110.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 27.0,
+   "size": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "EXIT_M6",
+   "code": "M6",
+   "name": "M6 忠孝西路1段38號",
+   "label": "M6 忠孝西路1段38號（南側，台北凱薩飯店）",
+   "x": 273.2,
+   "y": 135.0,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 27.0,
+   "size": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "EXIT_M7",
+   "code": "M7",
+   "name": "M7 忠孝西路北側／中山北路口",
+   "label": "M7 忠孝西路北側／中山北路口",
+   "x": 346.0,
+   "y": 113.8,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 27.0,
+   "size": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "EXIT_M8",
+   "code": "M8",
+   "name": "M8 忠孝西路南側／公園路東側",
+   "label": "M8 忠孝西路南側／公園路東側",
+   "x": 306.4,
+   "y": 135.0,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 27.0,
+   "size": [
+    4.5,
+    6.0
+   ]
+  },
+  {
+   "id": "GROUND_M1_M2",
+   "code": "M1_M2",
+   "name": "地面層 M1／M2 之間",
+   "label": "地面層 M1／M2 之間（3 號電梯地面端）",
+   "x": 316.2,
+   "y": 33,
+   "level": "G",
+   "type": "exit",
+   "kind": "node",
+   "area": 21.6,
+   "size": [
+    3.6,
+    6.0
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y1",
+   "code": "B1_Y1",
+   "name": "Y1 地下街分支",
+   "label": "Y1 地下街分支",
+   "x": 311.6,
+   "y": 22.72,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y1",
+   "code": "Y1",
+   "name": "Y1 台北地下街出口",
+   "label": "Y1 台北地下街出口",
+   "x": 311.6,
+   "y": 14.72,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y2U",
+   "code": "B1_Y2U",
+   "name": "Y2U 地下街分支",
+   "label": "Y2U 地下街分支",
+   "x": 307.2,
+   "y": 23.4,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "LINK_Y2U",
+   "code": "Y2U",
+   "name": "Y2U 地下連通口",
+   "label": "Y2U 地下連通口（非獨立地面出口）",
+   "x": 307.2,
+   "y": 30.6,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 20.0,
+   "size": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y3",
+   "code": "B1_Y3",
+   "name": "Y3 地下街分支",
+   "label": "Y3 地下街分支",
+   "x": 281.6,
+   "y": 27.38,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y3",
+   "code": "Y3",
+   "name": "Y3 台北地下街出口",
+   "label": "Y3 台北地下街出口",
+   "x": 281.6,
+   "y": 19.38,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y4",
+   "code": "B1_Y4",
+   "name": "Y4 地下街分支",
+   "label": "Y4 地下街分支",
+   "x": 285.2,
+   "y": 26.82,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y4",
+   "code": "Y4",
+   "name": "Y4 台北地下街出口",
+   "label": "Y4 台北地下街出口",
+   "x": 285.2,
+   "y": 38.2,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y5",
+   "code": "B1_Y5",
+   "name": "Y5 地下街分支",
+   "label": "Y5 地下街分支",
+   "x": 251.6,
+   "y": 31.24,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y5",
+   "code": "Y5",
+   "name": "Y5 台北地下街出口",
+   "label": "Y5 台北地下街出口",
+   "x": 251.6,
+   "y": 23.24,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y6",
+   "code": "B1_Y6",
+   "name": "Y6 地下街分支",
+   "label": "Y6 地下街分支",
+   "x": 264.8,
+   "y": 29.73,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y6",
+   "code": "Y6",
+   "name": "Y6 台北地下街出口",
+   "label": "Y6 台北地下街出口",
+   "x": 264.8,
+   "y": 40.2,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y7",
+   "code": "B1_Y7",
+   "name": "Y7 地下街分支",
+   "label": "Y7 地下街分支",
+   "x": 218.4,
+   "y": 34.19,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y7",
+   "code": "Y7",
+   "name": "Y7 台北地下街出口",
+   "label": "Y7 台北地下街出口",
+   "x": 218.4,
+   "y": 26.19,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y8",
+   "code": "B1_Y8",
+   "name": "Y8 地下街分支",
+   "label": "Y8 地下街分支",
+   "x": 242.0,
+   "y": 32.34,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y8",
+   "code": "Y8",
+   "name": "Y8 台北地下街出口",
+   "label": "Y8 台北地下街出口",
+   "x": 242.0,
+   "y": 41.0,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y9",
+   "code": "B1_Y9",
+   "name": "Y9 地下街分支",
+   "label": "Y9 地下街分支",
+   "x": 206.0,
+   "y": 35.01,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y9",
+   "code": "Y9",
+   "name": "Y9 台北地下街出口",
+   "label": "Y9 台北地下街出口",
+   "x": 206.0,
+   "y": 27.01,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y10",
+   "code": "B1_Y10",
+   "name": "Y10 地下街分支",
+   "label": "Y10 地下街分支",
+   "x": 214.4,
+   "y": 34.45,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y10",
+   "code": "Y10",
+   "name": "Y10 台北地下街出口",
+   "label": "Y10 台北地下街出口",
+   "x": 214.4,
+   "y": 45.8,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y11",
+   "code": "B1_Y11",
+   "name": "Y11 地下街分支",
+   "label": "Y11 地下街分支",
+   "x": 196.0,
+   "y": 35.68,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y11",
+   "code": "Y11",
+   "name": "Y11 台北地下街出口",
+   "label": "Y11 台北地下街出口",
+   "x": 196.0,
+   "y": 27.68,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y12",
+   "code": "B1_Y12",
+   "name": "Y12 地下街分支",
+   "label": "Y12 地下街分支",
+   "x": 202.8,
+   "y": 35.23,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y12",
+   "code": "Y12",
+   "name": "Y12 台北地下街出口",
+   "label": "Y12 台北地下街出口",
+   "x": 202.8,
+   "y": 46.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y13",
+   "code": "B1_Y13",
+   "name": "Y13 地下街分支",
+   "label": "Y13 地下街分支",
+   "x": 169.6,
+   "y": 35.78,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y13",
+   "code": "Y13",
+   "name": "Y13 台北地下街出口",
+   "label": "Y13 台北地下街出口",
+   "x": 169.6,
+   "y": 27.78,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y12U",
+   "code": "B1_Y12U",
+   "name": "Y12U 地下街分支",
+   "label": "Y12U 地下街分支",
+   "x": 185.6,
+   "y": 35.94,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "LINK_Y12U",
+   "code": "Y12U",
+   "name": "Y12U 地下連通口",
+   "label": "Y12U 地下連通口（非獨立地面出口）",
+   "x": 185.6,
+   "y": 46.6,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 20.0,
+   "size": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y15",
+   "code": "B1_Y15",
+   "name": "Y15 地下街分支",
+   "label": "Y15 地下街分支",
+   "x": 152.8,
+   "y": 35.62,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y15",
+   "code": "Y15",
+   "name": "Y15 台北地下街出口",
+   "label": "Y15 台北地下街出口",
+   "x": 152.8,
+   "y": 27.62,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y16U",
+   "code": "B1_Y16U",
+   "name": "Y16U 地下街分支",
+   "label": "Y16U 地下街分支",
+   "x": 168.0,
+   "y": 35.77,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "LINK_Y16U",
+   "code": "Y16U",
+   "name": "Y16U 地下連通口",
+   "label": "Y16U 地下連通口（非獨立地面出口）",
+   "x": 168.0,
+   "y": 47.8,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 20.0,
+   "size": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y17",
+   "code": "B1_Y17",
+   "name": "Y17 地下街分支",
+   "label": "Y17 地下街分支",
+   "x": 123.2,
+   "y": 35.32,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y17",
+   "code": "Y17",
+   "name": "Y17 台北地下街出口",
+   "label": "Y17 台北地下街出口",
+   "x": 123.2,
+   "y": 27.32,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y18",
+   "code": "B1_Y18",
+   "name": "Y18 地下街分支",
+   "label": "Y18 地下街分支",
+   "x": 152.4,
+   "y": 35.61,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y18",
+   "code": "Y18",
+   "name": "Y18 台北地下街出口",
+   "label": "Y18 台北地下街出口",
+   "x": 152.4,
+   "y": 48.2,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y19",
+   "code": "B1_Y19",
+   "name": "Y19 地下街分支",
+   "label": "Y19 地下街分支",
+   "x": 104.4,
+   "y": 35.13,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y19",
+   "code": "Y19",
+   "name": "Y19 台北地下街出口",
+   "label": "Y19 台北地下街出口",
+   "x": 104.4,
+   "y": 27.13,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y20U",
+   "code": "B1_Y20U",
+   "name": "Y20U 地下街分支",
+   "label": "Y20U 地下街分支",
+   "x": 127.6,
+   "y": 35.36,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "LINK_Y20U",
+   "code": "Y20U",
+   "name": "Y20U 地下連通口",
+   "label": "Y20U 地下連通口（非獨立地面出口）",
+   "x": 127.6,
+   "y": 47.4,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 20.0,
+   "size": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y21",
+   "code": "B1_Y21",
+   "name": "Y21 地下街分支",
+   "label": "Y21 地下街分支",
+   "x": 72.4,
+   "y": 34.37,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y21",
+   "code": "Y21",
+   "name": "Y21 台北地下街出口",
+   "label": "Y21 台北地下街出口",
+   "x": 72.4,
+   "y": 26.37,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y22",
+   "code": "B1_Y22",
+   "name": "Y22 地下街分支",
+   "label": "Y22 地下街分支",
+   "x": 105.2,
+   "y": 35.14,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y22",
+   "code": "Y22",
+   "name": "Y22 台北地下街出口",
+   "label": "Y22 台北地下街出口",
+   "x": 105.2,
+   "y": 46.2,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y23",
+   "code": "B1_Y23",
+   "name": "Y23 地下街分支",
+   "label": "Y23 地下街分支",
+   "x": 51.6,
+   "y": 33.68,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y23",
+   "code": "Y23",
+   "name": "Y23 台北地下街出口",
+   "label": "Y23 台北地下街出口",
+   "x": 51.6,
+   "y": 25.68,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y24U",
+   "code": "B1_Y24U",
+   "name": "Y24U 地下街分支",
+   "label": "Y24U 地下街分支",
+   "x": 74.0,
+   "y": 34.43,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "LINK_Y24U",
+   "code": "Y24U",
+   "name": "Y24U 地下連通口",
+   "label": "Y24U 地下連通口（非獨立地面出口）",
+   "x": 74.0,
+   "y": 43.4,
+   "level": "B1",
+   "type": "link",
+   "kind": "external_link",
+   "area": 20.0,
+   "size": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y25",
+   "code": "B1_Y25",
+   "name": "Y25 地下街分支",
+   "label": "Y25 地下街分支",
+   "x": 25.2,
+   "y": 32.8,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y25",
+   "code": "Y25",
+   "name": "Y25 台北地下街出口",
+   "label": "Y25 台北地下街出口",
+   "x": 25.2,
+   "y": 24.8,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y26",
+   "code": "B1_Y26",
+   "name": "Y26 地下街分支",
+   "label": "Y26 地下街分支",
+   "x": 51.6,
+   "y": 33.68,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y26",
+   "code": "Y26",
+   "name": "Y26 台北地下街出口",
+   "label": "Y26 台北地下街出口",
+   "x": 51.6,
+   "y": 43.8,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y27",
+   "code": "B1_Y27",
+   "name": "Y27 地下街分支",
+   "label": "Y27 地下街分支",
+   "x": 12.0,
+   "y": 32.36,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y27",
+   "code": "Y27",
+   "name": "Y27 台北地下街出口",
+   "label": "Y27 台北地下街出口",
+   "x": 12.0,
+   "y": 24.36,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Y28",
+   "code": "B1_Y28",
+   "name": "Y28 地下街分支",
+   "label": "Y28 地下街分支",
+   "x": 26.0,
+   "y": 32.83,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Y28",
+   "code": "Y28",
+   "name": "Y28 台北地下街出口",
+   "label": "Y28 台北地下街出口",
+   "x": 26.0,
+   "y": 41.4,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z1",
+   "code": "B1_Z1",
+   "name": "Z1 地下街分支",
+   "label": "Z1 地下街分支",
+   "x": 221.6,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z1",
+   "code": "Z1",
+   "name": "Z1 站前地下街出口",
+   "label": "Z1 站前地下街出口",
+   "x": 221.6,
+   "y": 112.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z2",
+   "code": "B1_Z2",
+   "name": "Z2 地下街分支",
+   "label": "Z2 地下街分支",
+   "x": 240.8,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z2",
+   "code": "Z2",
+   "name": "Z2 站前地下街出口",
+   "label": "Z2 站前地下街出口",
+   "x": 240.8,
+   "y": 134.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z3",
+   "code": "B1_Z3",
+   "name": "Z3 地下街分支",
+   "label": "Z3 地下街分支",
+   "x": 183.2,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z3",
+   "code": "Z3",
+   "name": "Z3 站前地下街出口",
+   "label": "Z3 站前地下街出口",
+   "x": 183.2,
+   "y": 112.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z4",
+   "code": "B1_Z4",
+   "name": "Z4 地下街分支",
+   "label": "Z4 地下街分支",
+   "x": 217.2,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z4",
+   "code": "Z4",
+   "name": "Z4 站前地下街出口",
+   "label": "Z4 站前地下街出口",
+   "x": 217.2,
+   "y": 134.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z5",
+   "code": "B1_Z5",
+   "name": "Z5 地下街分支",
+   "label": "Z5 地下街分支",
+   "x": 152.8,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z5",
+   "code": "Z5",
+   "name": "Z5 站前地下街出口",
+   "label": "Z5 站前地下街出口",
+   "x": 152.8,
+   "y": 112.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z6",
+   "code": "B1_Z6",
+   "name": "Z6 地下街分支",
+   "label": "Z6 地下街分支",
+   "x": 191.2,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z6",
+   "code": "Z6",
+   "name": "Z6 站前地下街出口",
+   "label": "Z6 站前地下街出口",
+   "x": 191.2,
+   "y": 134.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z7",
+   "code": "B1_Z7",
+   "name": "Z7 地下街分支",
+   "label": "Z7 地下街分支",
+   "x": 137.6,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z7",
+   "code": "Z7",
+   "name": "Z7 站前地下街出口",
+   "label": "Z7 站前地下街出口",
+   "x": 137.6,
+   "y": 108.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z8",
+   "code": "B1_Z8",
+   "name": "Z8 地下街分支",
+   "label": "Z8 地下街分支",
+   "x": 160.4,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z8",
+   "code": "Z8",
+   "name": "Z8 站前地下街出口",
+   "label": "Z8 站前地下街出口",
+   "x": 160.4,
+   "y": 134.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z9",
+   "code": "B1_Z9",
+   "name": "Z9 地下街分支",
+   "label": "Z9 地下街分支",
+   "x": 124.0,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z9",
+   "code": "Z9",
+   "name": "Z9 站前地下街出口",
+   "label": "Z9 站前地下街出口",
+   "x": 124.0,
+   "y": 108.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "JUNCTION_B1_Z10",
+   "code": "B1_Z10",
+   "name": "Z10 地下街分支",
+   "label": "Z10 地下街分支",
+   "x": 126.0,
+   "y": 123,
+   "level": "B1",
+   "type": "passage",
+   "kind": "junction",
+   "area": 20.0,
+   "size": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "EXIT_Z10",
+   "code": "Z10",
+   "name": "Z10 站前地下街出口",
+   "label": "Z10 站前地下街出口",
+   "x": 126.0,
+   "y": 134.6,
+   "level": "G",
+   "type": "exit",
+   "kind": "exit",
+   "area": 20.0,
+   "size": [
+    5,
+    4
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "EDGE_001",
+   "a": "AREA_B1_CORE",
+   "b": "PASSAGE_B1_NORTH_01",
+   "type": "corridor",
+   "width": 5.4,
+   "length": 31.0
+  },
+  {
+   "id": "EDGE_002",
+   "a": "AREA_B1_CORE",
+   "b": "PASSAGE_B1_NORTH_02",
+   "type": "corridor",
+   "width": 5.4,
+   "length": 31.0
+  },
+  {
+   "id": "EDGE_003",
+   "a": "PASSAGE_B1_NORTH_01",
+   "b": "JUNCTION_B1_Y_WEST",
+   "type": "corridor",
+   "width": 5.4,
+   "length": 82.0
+  },
+  {
+   "id": "EDGE_004",
+   "a": "PASSAGE_B1_NORTH_02",
+   "b": "JUNCTION_B1_Y_EAST",
+   "type": "corridor",
+   "width": 5.4,
+   "length": 35.0
+  },
+  {
+   "id": "EDGE_005",
+   "a": "JUNCTION_B1_Y_WEST",
+   "b": "JUNCTION_B1_Y_EAST",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 59.1
+  },
+  {
+   "id": "EDGE_006",
+   "a": "JUNCTION_B1_Y_WEST",
+   "b": "PASSAGE_B1_Y_WEST",
+   "type": "corridor",
+   "width": 6,
+   "length": 68.0
+  },
+  {
+   "id": "EDGE_007",
+   "a": "JUNCTION_B1_Y_EAST",
+   "b": "PASSAGE_B1_Y_EAST",
+   "type": "corridor",
+   "width": 6,
+   "length": 35.1
+  },
+  {
+   "id": "EDGE_008",
+   "a": "PASSAGE_B1_Y_WEST",
+   "b": "LINK_Y_MALL",
+   "type": "corridor",
+   "width": 6,
+   "length": 94.0
+  },
+  {
+   "id": "EDGE_009",
+   "a": "PASSAGE_B1_Y_WEST",
+   "b": "LINK_AIRPORT_MRT",
+   "type": "corridor",
+   "width": 6,
+   "length": 47.5
+  },
+  {
+   "id": "EDGE_010",
+   "a": "PASSAGE_B1_Y_EAST",
+   "b": "JUNCTION_B1_Y_R",
+   "type": "corridor",
+   "width": 6,
+   "length": 31.3
+  },
+  {
+   "id": "EDGE_011",
+   "a": "JUNCTION_B1_Y_R",
+   "b": "LINK_R_MALL",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 15.8
+  },
+  {
+   "id": "EDGE_012",
+   "a": "AREA_B1_CORE",
+   "b": "LINK_TRA_HSR",
+   "type": "corridor",
+   "width": 6.0,
+   "length": 19.0
+  },
+  {
+   "id": "EDGE_013",
+   "a": "AREA_B1_CORE",
+   "b": "PASSAGE_B1_SOUTH_01",
+   "type": "corridor",
+   "width": 5.4,
+   "length": 31.0
+  },
+  {
+   "id": "EDGE_014",
+   "a": "AREA_B1_CORE",
+   "b": "PASSAGE_B1_SOUTH_02",
+   "type": "corridor",
+   "width": 5.4,
+   "length": 31.0
+  },
+  {
+   "id": "EDGE_015",
+   "a": "PASSAGE_B1_SOUTH_01",
+   "b": "AREA_B1_K_MALL",
+   "type": "corridor",
+   "width": 5.4,
+   "length": 12.9
+  },
+  {
+   "id": "EDGE_016",
+   "a": "PASSAGE_B1_SOUTH_02",
+   "b": "AREA_B1_K_MALL",
+   "type": "corridor",
+   "width": 5.4,
+   "length": 12.9
+  },
+  {
+   "id": "EDGE_017",
+   "a": "AREA_B1_K_MALL",
+   "b": "JUNCTION_B1_K_WEST",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 16.5
+  },
+  {
+   "id": "EDGE_018",
+   "a": "AREA_B1_K_MALL",
+   "b": "JUNCTION_B1_K_EAST",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 16.5
+  },
+  {
+   "id": "EDGE_019",
+   "a": "JUNCTION_B1_K_WEST",
+   "b": "PASSAGE_B1_Z",
+   "type": "corridor",
+   "width": 6,
+   "length": 41.7
+  },
+  {
+   "id": "EDGE_020",
+   "a": "JUNCTION_B1_K_WEST",
+   "b": "LINK_K_MALL",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 10.5
+  },
+  {
+   "id": "EDGE_021",
+   "a": "PASSAGE_B1_Z",
+   "b": "LINK_Z_MALL",
+   "type": "corridor",
+   "width": 6,
+   "length": 89.0
+  },
+  {
+   "id": "EDGE_022",
+   "a": "JUNCTION_B1_K_EAST",
+   "b": "JUNCTION_B1_MRT_WEST",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 19.4
+  },
+  {
+   "id": "EDGE_023",
+   "a": "JUNCTION_B1_MRT_WEST",
+   "b": "PASSAGE_B1_MRT",
+   "type": "corridor",
+   "width": 8.0,
+   "length": 9.8
+  },
+  {
+   "id": "EDGE_024",
+   "a": "PASSAGE_B1_MRT",
+   "b": "JUNCTION_B1_MRT_EAST",
+   "type": "corridor",
+   "width": 8.0,
+   "length": 9.8
+  },
+  {
+   "id": "EDGE_025",
+   "a": "JUNCTION_B1_MRT_EAST",
+   "b": "JUNCTION_B1_Y_R",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 95.9
+  },
+  {
+   "id": "EDGE_026",
+   "a": "JUNCTION_B2_WEST",
+   "b": "AREA_B2_CONCOURSE",
+   "type": "corridor",
+   "width": 8.0,
+   "length": 13.5
+  },
+  {
+   "id": "EDGE_027",
+   "a": "AREA_B2_CONCOURSE",
+   "b": "JUNCTION_B2_EAST",
+   "type": "corridor",
+   "width": 8.0,
+   "length": 13.5
+  },
+  {
+   "id": "EDGE_028",
+   "a": "JUNCTION_B2_EAST",
+   "b": "PASSAGE_B2_R",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 15.5
+  },
+  {
+   "id": "EDGE_029",
+   "a": "AREA_B3_BL_PLATFORM",
+   "b": "JUNCTION_B3_BL_EAST",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 22.5
+  },
+  {
+   "id": "EDGE_030",
+   "a": "JUNCTION_B3_BL_EAST",
+   "b": "AREA_B3_TRANSFER",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 6.0
+  },
+  {
+   "id": "EDGE_031",
+   "a": "AREA_B3_TRANSFER",
+   "b": "AREA_B3_R_CONCOURSE_SOUTH",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 30.4
+  },
+  {
+   "id": "EDGE_032",
+   "a": "AREA_B3_R_CONCOURSE_SOUTH",
+   "b": "AREA_B3_R_CONCOURSE_NORTH",
+   "type": "corridor",
+   "width": 8.0,
+   "length": 38.0
+  },
+  {
+   "id": "EDGE_033",
+   "a": "AREA_B3_R_CONCOURSE_NORTH",
+   "b": "LINK_TRA_HSR_B3",
+   "type": "corridor",
+   "width": 7.2,
+   "length": 7.5
+  },
+  {
+   "id": "EDGE_034",
+   "a": "JUNCTION_B4_R_SOUTH",
+   "b": "JUNCTION_B4_R_CENTER",
+   "type": "corridor",
+   "width": 8.0,
+   "length": 34.2
+  },
+  {
+   "id": "EDGE_035",
+   "a": "JUNCTION_B4_R_CENTER",
+   "b": "JUNCTION_B4_R_NORTH",
+   "type": "corridor",
+   "width": 8.0,
+   "length": 38.0
+  },
+  {
+   "id": "EDGE_036",
+   "a": "AREA_B4_R_PLATFORM",
+   "b": "JUNCTION_B4_R_CENTER",
+   "type": "corridor",
+   "width": 8.0,
+   "length": 1.0
+  },
+  {
+   "id": "EDGE_037",
+   "a": "GROUND_M1_M2",
+   "b": "EXIT_M1",
+   "type": "corridor",
+   "width": 3.6,
+   "length": 9.1
+  },
+  {
+   "id": "EDGE_038",
+   "a": "GROUND_M1_M2",
+   "b": "EXIT_M2",
+   "type": "corridor",
+   "width": 3.6,
+   "length": 9.0
+  },
+  {
+   "id": "EDGE_039",
+   "a": "JUNCTION_B1_Y2U",
+   "b": "LINK_Y2U",
+   "type": "corridor",
+   "width": 4,
+   "length": 7.2
+  },
+  {
+   "id": "EDGE_040",
+   "a": "LINK_Y2U",
+   "b": "JUNCTION_B1_Y_R",
+   "type": "corridor",
+   "width": 4,
+   "length": 5.7
+  },
+  {
+   "id": "EDGE_041",
+   "a": "JUNCTION_B1_Y12U",
+   "b": "LINK_Y12U",
+   "type": "corridor",
+   "width": 4,
+   "length": 10.7
+  },
+  {
+   "id": "EDGE_042",
+   "a": "JUNCTION_B1_Y16U",
+   "b": "LINK_Y16U",
+   "type": "corridor",
+   "width": 4,
+   "length": 12.0
+  },
+  {
+   "id": "EDGE_043",
+   "a": "JUNCTION_B1_Y20U",
+   "b": "LINK_Y20U",
+   "type": "corridor",
+   "width": 4,
+   "length": 12.0
+  },
+  {
+   "id": "EDGE_044",
+   "a": "JUNCTION_B1_Y24U",
+   "b": "LINK_Y24U",
+   "type": "corridor",
+   "width": 4,
+   "length": 9.0
+  },
+  {
+   "id": "EDGE_045",
+   "a": "JUNCTION_B1_Y27",
+   "b": "JUNCTION_B1_Y25",
+   "type": "corridor",
+   "width": 4,
+   "length": 13.2
+  },
+  {
+   "id": "EDGE_046",
+   "a": "JUNCTION_B1_Y25",
+   "b": "JUNCTION_B1_Y28",
+   "type": "corridor",
+   "width": 4,
+   "length": 1.0
+  },
+  {
+   "id": "EDGE_047",
+   "a": "JUNCTION_B1_Y28",
+   "b": "JUNCTION_B1_Y23",
+   "type": "corridor",
+   "width": 4,
+   "length": 25.6
+  },
+  {
+   "id": "EDGE_048",
+   "a": "JUNCTION_B1_Y23",
+   "b": "JUNCTION_B1_Y26",
+   "type": "corridor",
+   "width": 4,
+   "length": 1.0
+  },
+  {
+   "id": "EDGE_049",
+   "a": "JUNCTION_B1_Y26",
+   "b": "JUNCTION_B1_Y21",
+   "type": "corridor",
+   "width": 4,
+   "length": 20.8
+  },
+  {
+   "id": "EDGE_050",
+   "a": "JUNCTION_B1_Y21",
+   "b": "JUNCTION_B1_Y24U",
+   "type": "corridor",
+   "width": 4,
+   "length": 1.6
+  },
+  {
+   "id": "EDGE_051",
+   "a": "JUNCTION_B1_Y24U",
+   "b": "JUNCTION_B1_Y19",
+   "type": "corridor",
+   "width": 4,
+   "length": 30.4
+  },
+  {
+   "id": "EDGE_052",
+   "a": "JUNCTION_B1_Y19",
+   "b": "JUNCTION_B1_Y22",
+   "type": "corridor",
+   "width": 4,
+   "length": 1.0
+  },
+  {
+   "id": "EDGE_053",
+   "a": "JUNCTION_B1_Y22",
+   "b": "JUNCTION_B1_Y17",
+   "type": "corridor",
+   "width": 4,
+   "length": 18.0
+  },
+  {
+   "id": "EDGE_054",
+   "a": "JUNCTION_B1_Y17",
+   "b": "JUNCTION_B1_Y20U",
+   "type": "corridor",
+   "width": 4,
+   "length": 4.4
+  },
+  {
+   "id": "EDGE_055",
+   "a": "JUNCTION_B1_Y20U",
+   "b": "JUNCTION_B1_Y18",
+   "type": "corridor",
+   "width": 4,
+   "length": 24.8
+  },
+  {
+   "id": "EDGE_056",
+   "a": "JUNCTION_B1_Y18",
+   "b": "JUNCTION_B1_Y15",
+   "type": "corridor",
+   "width": 4,
+   "length": 1.0
+  },
+  {
+   "id": "EDGE_057",
+   "a": "JUNCTION_B1_Y15",
+   "b": "JUNCTION_B1_Y16U",
+   "type": "corridor",
+   "width": 4,
+   "length": 15.2
+  },
+  {
+   "id": "EDGE_058",
+   "a": "JUNCTION_B1_Y16U",
+   "b": "JUNCTION_B1_Y13",
+   "type": "corridor",
+   "width": 4,
+   "length": 1.6
+  },
+  {
+   "id": "EDGE_059",
+   "a": "JUNCTION_B1_Y13",
+   "b": "JUNCTION_B1_Y12U",
+   "type": "corridor",
+   "width": 4,
+   "length": 16.0
+  },
+  {
+   "id": "EDGE_060",
+   "a": "JUNCTION_B1_Y12U",
+   "b": "JUNCTION_B1_Y11",
+   "type": "corridor",
+   "width": 4,
+   "length": 10.4
+  },
+  {
+   "id": "EDGE_061",
+   "a": "JUNCTION_B1_Y11",
+   "b": "JUNCTION_B1_Y12",
+   "type": "corridor",
+   "width": 4,
+   "length": 6.8
+  },
+  {
+   "id": "EDGE_062",
+   "a": "JUNCTION_B1_Y12",
+   "b": "JUNCTION_B1_Y9",
+   "type": "corridor",
+   "width": 4,
+   "length": 3.2
+  },
+  {
+   "id": "EDGE_063",
+   "a": "JUNCTION_B1_Y9",
+   "b": "JUNCTION_B1_Y10",
+   "type": "corridor",
+   "width": 4,
+   "length": 8.4
+  },
+  {
+   "id": "EDGE_064",
+   "a": "JUNCTION_B1_Y10",
+   "b": "JUNCTION_B1_Y7",
+   "type": "corridor",
+   "width": 4,
+   "length": 4.0
+  },
+  {
+   "id": "EDGE_065",
+   "a": "JUNCTION_B1_Y7",
+   "b": "JUNCTION_B1_Y8",
+   "type": "corridor",
+   "width": 4,
+   "length": 23.7
+  },
+  {
+   "id": "EDGE_066",
+   "a": "JUNCTION_B1_Y8",
+   "b": "JUNCTION_B1_Y5",
+   "type": "corridor",
+   "width": 4,
+   "length": 9.7
+  },
+  {
+   "id": "EDGE_067",
+   "a": "JUNCTION_B1_Y5",
+   "b": "JUNCTION_B1_Y6",
+   "type": "corridor",
+   "width": 4,
+   "length": 13.3
+  },
+  {
+   "id": "EDGE_068",
+   "a": "JUNCTION_B1_Y6",
+   "b": "JUNCTION_B1_Y3",
+   "type": "corridor",
+   "width": 4,
+   "length": 17.0
+  },
+  {
+   "id": "EDGE_069",
+   "a": "JUNCTION_B1_Y3",
+   "b": "JUNCTION_B1_Y4",
+   "type": "corridor",
+   "width": 4,
+   "length": 3.6
+  },
+  {
+   "id": "EDGE_070",
+   "a": "JUNCTION_B1_Y4",
+   "b": "JUNCTION_B1_Y2U",
+   "type": "corridor",
+   "width": 4,
+   "length": 22.3
+  },
+  {
+   "id": "EDGE_071",
+   "a": "JUNCTION_B1_Y2U",
+   "b": "JUNCTION_B1_Y1",
+   "type": "corridor",
+   "width": 4,
+   "length": 4.5
+  },
+  {
+   "id": "EDGE_072",
+   "a": "JUNCTION_B1_Y_R",
+   "b": "JUNCTION_B1_Y2U",
+   "type": "corridor",
+   "width": 4,
+   "length": 1.9
+  },
+  {
+   "id": "EDGE_073",
+   "a": "PASSAGE_B1_Y_EAST",
+   "b": "JUNCTION_B1_Y3",
+   "type": "corridor",
+   "width": 4,
+   "length": 4.7
+  },
+  {
+   "id": "EDGE_074",
+   "a": "JUNCTION_B1_Y_EAST",
+   "b": "JUNCTION_B1_Y8",
+   "type": "corridor",
+   "width": 4,
+   "length": 1.0
+  },
+  {
+   "id": "EDGE_075",
+   "a": "JUNCTION_B1_Y_WEST",
+   "b": "JUNCTION_B1_Y12U",
+   "type": "corridor",
+   "width": 4,
+   "length": 2.6
+  },
+  {
+   "id": "EDGE_076",
+   "a": "PASSAGE_B1_Y_WEST",
+   "b": "JUNCTION_B1_Y17",
+   "type": "corridor",
+   "width": 4,
+   "length": 8.0
+  },
+  {
+   "id": "EDGE_077",
+   "a": "LINK_Y_MALL",
+   "b": "JUNCTION_B1_Y25",
+   "type": "corridor",
+   "width": 4,
+   "length": 4.2
+  },
+  {
+   "id": "EDGE_078",
+   "a": "JUNCTION_B1_Z9",
+   "b": "JUNCTION_B1_Z10",
+   "type": "corridor",
+   "width": 4,
+   "length": 2.0
+  },
+  {
+   "id": "EDGE_079",
+   "a": "JUNCTION_B1_Z10",
+   "b": "JUNCTION_B1_Z7",
+   "type": "corridor",
+   "width": 4,
+   "length": 11.6
+  },
+  {
+   "id": "EDGE_080",
+   "a": "JUNCTION_B1_Z7",
+   "b": "JUNCTION_B1_Z5",
+   "type": "corridor",
+   "width": 4,
+   "length": 15.2
+  },
+  {
+   "id": "EDGE_081",
+   "a": "JUNCTION_B1_Z5",
+   "b": "JUNCTION_B1_Z8",
+   "type": "corridor",
+   "width": 4,
+   "length": 7.6
+  },
+  {
+   "id": "EDGE_082",
+   "a": "JUNCTION_B1_Z8",
+   "b": "JUNCTION_B1_Z3",
+   "type": "corridor",
+   "width": 4,
+   "length": 22.8
+  },
+  {
+   "id": "EDGE_083",
+   "a": "JUNCTION_B1_Z3",
+   "b": "JUNCTION_B1_Z6",
+   "type": "corridor",
+   "width": 4,
+   "length": 8.0
+  },
+  {
+   "id": "EDGE_084",
+   "a": "JUNCTION_B1_Z6",
+   "b": "JUNCTION_B1_Z4",
+   "type": "corridor",
+   "width": 4,
+   "length": 26.0
+  },
+  {
+   "id": "EDGE_085",
+   "a": "JUNCTION_B1_Z4",
+   "b": "JUNCTION_B1_Z1",
+   "type": "corridor",
+   "width": 4,
+   "length": 4.4
+  },
+  {
+   "id": "EDGE_086",
+   "a": "JUNCTION_B1_Z1",
+   "b": "JUNCTION_B1_Z2",
+   "type": "corridor",
+   "width": 4,
+   "length": 19.2
+  },
+  {
+   "id": "EDGE_087",
+   "a": "PASSAGE_B1_Z",
+   "b": "JUNCTION_B1_Z4",
+   "type": "corridor",
+   "width": 4,
+   "length": 1.0
+  },
+  {
+   "id": "EDGE_088",
+   "a": "LINK_Z_MALL",
+   "b": "JUNCTION_B1_Z10",
+   "type": "corridor",
+   "width": 4,
+   "length": 2.2
+  },
+  {
+   "id": "ELEVATOR_01",
+   "a": "AREA_B2_CONCOURSE",
+   "b": "JUNCTION_B4_R_SOUTH",
+   "type": "elevator",
+   "width": 1.6,
+   "length": 27.9
+  },
+  {
+   "id": "ELEVATOR_02",
+   "a": "AREA_B3_R_CONCOURSE_SOUTH",
+   "b": "JUNCTION_B4_R_CENTER",
+   "type": "elevator",
+   "width": 1.6,
+   "length": 12.9
+  },
+  {
+   "id": "ELEVATOR_03",
+   "a": "GROUND_M1_M2",
+   "b": "AREA_B3_R_CONCOURSE_NORTH",
+   "type": "elevator",
+   "width": 1.6,
+   "length": 28.5
+  },
+  {
+   "id": "ELEVATOR_04",
+   "a": "JUNCTION_B1_MRT_WEST",
+   "b": "JUNCTION_B2_WEST",
+   "type": "elevator",
+   "width": 1.6,
+   "length": 10.8
+  },
+  {
+   "id": "ELEVATOR_05",
+   "a": "EXIT_M4",
+   "b": "JUNCTION_B1_MRT_WEST",
+   "type": "elevator",
+   "width": 1.6,
+   "length": 14.6
+  },
+  {
+   "id": "ELEVATOR_06",
+   "a": "AREA_B2_CONCOURSE",
+   "b": "AREA_B3_BL_PLATFORM",
+   "type": "elevator",
+   "width": 1.6,
+   "length": 7.5
+  },
+  {
+   "id": "ELEVATOR_07",
+   "a": "JUNCTION_B1_MRT_EAST",
+   "b": "JUNCTION_B2_EAST",
+   "type": "elevator",
+   "width": 1.6,
+   "length": 6.2
+  },
+  {
+   "id": "ESCALATOR_M1",
+   "a": "EXIT_M1",
+   "b": "JUNCTION_B1_Y_R",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 11.0
+  },
+  {
+   "id": "STAIR_M1",
+   "a": "EXIT_M1",
+   "b": "JUNCTION_B1_Y_R",
+   "type": "stairs",
+   "width": 3.0,
+   "length": 11.0
+  },
+  {
+   "id": "ESCALATOR_M2",
+   "a": "EXIT_M2",
+   "b": "JUNCTION_B1_Y_R",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 19.6
+  },
+  {
+   "id": "STAIR_M2",
+   "a": "EXIT_M2",
+   "b": "JUNCTION_B1_Y_R",
+   "type": "stairs",
+   "width": 3.0,
+   "length": 19.6
+  },
+  {
+   "id": "ESCALATOR_M3",
+   "a": "EXIT_M3",
+   "b": "JUNCTION_B1_MRT_EAST",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 21.2
+  },
+  {
+   "id": "ESCALATOR_M4",
+   "a": "EXIT_M4",
+   "b": "JUNCTION_B1_MRT_WEST",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 14.6
+  },
+  {
+   "id": "ESCALATOR_M5",
+   "a": "EXIT_M5",
+   "b": "JUNCTION_B1_MRT_WEST",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 24.0
+  },
+  {
+   "id": "STAIR_M6",
+   "a": "EXIT_M6",
+   "b": "JUNCTION_B1_MRT_WEST",
+   "type": "stairs",
+   "width": 3.0,
+   "length": 16.3
+  },
+  {
+   "id": "STAIR_M7",
+   "a": "EXIT_M7",
+   "b": "JUNCTION_B1_MRT_EAST",
+   "type": "stairs",
+   "width": 3.0,
+   "length": 51.5
+  },
+  {
+   "id": "ESCALATOR_M8",
+   "a": "EXIT_M8",
+   "b": "JUNCTION_B1_MRT_EAST",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 19.7
+  },
+  {
+   "id": "ESCALATOR_B1_B2_WEST",
+   "a": "JUNCTION_B1_MRT_WEST",
+   "b": "JUNCTION_B2_WEST",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 10.8
+  },
+  {
+   "id": "ESCALATOR_B1_B2_EAST",
+   "a": "JUNCTION_B1_MRT_EAST",
+   "b": "JUNCTION_B2_EAST",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 6.2
+  },
+  {
+   "id": "STAIR_B1_B2_WEST",
+   "a": "JUNCTION_B1_MRT_WEST",
+   "b": "JUNCTION_B2_WEST",
+   "type": "stairs",
+   "width": 3.0,
+   "length": 10.8
+  },
+  {
+   "id": "ESCALATOR_B1_B2_R",
+   "a": "JUNCTION_B1_Y_R",
+   "b": "PASSAGE_B2_R",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 83.9
+  },
+  {
+   "id": "ESCALATOR_B2_B3_R",
+   "a": "PASSAGE_B2_R",
+   "b": "AREA_B3_R_CONCOURSE_NORTH",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 57.3
+  },
+  {
+   "id": "ESCALATOR_B2_B3_BL_01",
+   "a": "JUNCTION_B2_WEST",
+   "b": "AREA_B3_BL_PLATFORM",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 10.8
+  },
+  {
+   "id": "ESCALATOR_B2_B3_BL_02",
+   "a": "AREA_B2_CONCOURSE",
+   "b": "AREA_B3_BL_PLATFORM",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 7.5
+  },
+  {
+   "id": "STAIR_B2_B3_BL",
+   "a": "AREA_B2_CONCOURSE",
+   "b": "AREA_B3_BL_PLATFORM",
+   "type": "stairs",
+   "width": 3.0,
+   "length": 7.5
+  },
+  {
+   "id": "ESCALATOR_B3_B4_R_01",
+   "a": "AREA_B3_R_CONCOURSE_SOUTH",
+   "b": "JUNCTION_B4_R_CENTER",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 12.9
+  },
+  {
+   "id": "ESCALATOR_B3_B4_R_02",
+   "a": "AREA_B3_R_CONCOURSE_NORTH",
+   "b": "JUNCTION_B4_R_NORTH",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 12.9
+  },
+  {
+   "id": "STAIR_B3_B4_R",
+   "a": "AREA_B3_R_CONCOURSE_SOUTH",
+   "b": "JUNCTION_B4_R_SOUTH",
+   "type": "stairs",
+   "width": 3.0,
+   "length": 23.6
+  },
+  {
+   "id": "ESCALATOR_B3_TRANSFER_B4",
+   "a": "AREA_B3_TRANSFER",
+   "b": "JUNCTION_B4_R_SOUTH",
+   "type": "escalator",
+   "width": 2.0,
+   "length": 9.7
+  },
+  {
+   "id": "STAIR_B3_TRA_HSR",
+   "a": "AREA_B3_R_CONCOURSE_NORTH",
+   "b": "LINK_TRA_HSR_B3",
+   "type": "stairs",
+   "width": 3.0,
+   "length": 7.5
+  },
+  {
+   "id": "ACCESS_Y1",
+   "a": "EXIT_Y1",
+   "b": "JUNCTION_B1_Y1",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y3",
+   "a": "EXIT_Y3",
+   "b": "JUNCTION_B1_Y3",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y4",
+   "a": "EXIT_Y4",
+   "b": "JUNCTION_B1_Y4",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 12.9
+  },
+  {
+   "id": "ACCESS_Y5",
+   "a": "EXIT_Y5",
+   "b": "JUNCTION_B1_Y5",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y6",
+   "a": "EXIT_Y6",
+   "b": "JUNCTION_B1_Y6",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 12.1
+  },
+  {
+   "id": "ACCESS_Y7",
+   "a": "EXIT_Y7",
+   "b": "JUNCTION_B1_Y7",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y8",
+   "a": "EXIT_Y8",
+   "b": "JUNCTION_B1_Y8",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.5
+  },
+  {
+   "id": "ACCESS_Y9",
+   "a": "EXIT_Y9",
+   "b": "JUNCTION_B1_Y9",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y10",
+   "a": "EXIT_Y10",
+   "b": "JUNCTION_B1_Y10",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 12.8
+  },
+  {
+   "id": "ACCESS_Y11",
+   "a": "EXIT_Y11",
+   "b": "JUNCTION_B1_Y11",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y12",
+   "a": "EXIT_Y12",
+   "b": "JUNCTION_B1_Y12",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 12.9
+  },
+  {
+   "id": "ACCESS_Y13",
+   "a": "EXIT_Y13",
+   "b": "JUNCTION_B1_Y13",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y15",
+   "a": "EXIT_Y15",
+   "b": "JUNCTION_B1_Y15",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y17",
+   "a": "EXIT_Y17",
+   "b": "JUNCTION_B1_Y17",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y18",
+   "a": "EXIT_Y18",
+   "b": "JUNCTION_B1_Y18",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 13.9
+  },
+  {
+   "id": "ACCESS_Y19",
+   "a": "EXIT_Y19",
+   "b": "JUNCTION_B1_Y19",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y21",
+   "a": "EXIT_Y21",
+   "b": "JUNCTION_B1_Y21",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y22",
+   "a": "EXIT_Y22",
+   "b": "JUNCTION_B1_Y22",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 12.6
+  },
+  {
+   "id": "ACCESS_Y23",
+   "a": "EXIT_Y23",
+   "b": "JUNCTION_B1_Y23",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y25",
+   "a": "EXIT_Y25",
+   "b": "JUNCTION_B1_Y25",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y26",
+   "a": "EXIT_Y26",
+   "b": "JUNCTION_B1_Y26",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 11.8
+  },
+  {
+   "id": "ACCESS_Y27",
+   "a": "EXIT_Y27",
+   "b": "JUNCTION_B1_Y27",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.0
+  },
+  {
+   "id": "ACCESS_Y28",
+   "a": "EXIT_Y28",
+   "b": "JUNCTION_B1_Y28",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 10.5
+  },
+  {
+   "id": "ACCESS_Z1",
+   "a": "EXIT_Z1",
+   "b": "JUNCTION_B1_Z1",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 12.0
+  },
+  {
+   "id": "ACCESS_Z2",
+   "a": "EXIT_Z2",
+   "b": "JUNCTION_B1_Z2",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 13.1
+  },
+  {
+   "id": "ACCESS_Z3",
+   "a": "EXIT_Z3",
+   "b": "JUNCTION_B1_Z3",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 12.0
+  },
+  {
+   "id": "ACCESS_Z4",
+   "a": "EXIT_Z4",
+   "b": "JUNCTION_B1_Z4",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 13.1
+  },
+  {
+   "id": "ACCESS_Z5",
+   "a": "EXIT_Z5",
+   "b": "JUNCTION_B1_Z5",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 12.0
+  },
+  {
+   "id": "ACCESS_Z6",
+   "a": "EXIT_Z6",
+   "b": "JUNCTION_B1_Z6",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 13.1
+  },
+  {
+   "id": "ACCESS_Z7",
+   "a": "EXIT_Z7",
+   "b": "JUNCTION_B1_Z7",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 15.6
+  },
+  {
+   "id": "ACCESS_Z8",
+   "a": "EXIT_Z8",
+   "b": "JUNCTION_B1_Z8",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 13.1
+  },
+  {
+   "id": "ACCESS_Z9",
+   "a": "EXIT_Z9",
+   "b": "JUNCTION_B1_Z9",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 15.6
+  },
+  {
+   "id": "ACCESS_Z10",
+   "a": "EXIT_Z10",
+   "b": "JUNCTION_B1_Z10",
+   "type": "stairs",
+   "width": 2.5,
+   "length": 13.1
+  }
+ ],
+ "params": {
+  "speed": {
+   "corridor": 1.2,
+   "gate": 1.0,
+   "ramp": 1.0,
+   "stairs": 0.6,
+   "escalator": 0.6
+  },
+  "elevator_cost": 60.0,
+  "specific_flow": {
+   "corridor": 1.3,
+   "gate": 1.1,
+   "ramp": 1.3,
+   "stairs": 1.0,
+   "escalator": 1.0,
+   "elevator": 0.15
+  },
+  "non_accessible": [
+   "escalator",
+   "stairs"
+  ]
+ }
+}
