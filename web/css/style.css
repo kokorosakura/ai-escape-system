@@ -767,3 +767,27 @@ table { font-size: 16px; } th { font-size: 13.5px; } th, td { padding: 12px 12px
 .hero-map .mapview { --mv-ratio: 16 / 11.5; }
 .sim-pane .mapview { --mv-ratio: 16 / 11; }
 .map-card .mapview { --mv-ratio: 4 / 3.8; }
+
+/* ======================================================================
+   手機版地圖精簡（窄螢幕）：工具列縮小、樓層列可左右滑、地圖加高
+   ====================================================================== */
+@media (max-width: 560px) {
+  .map-card { padding: 6px; }
+  .map-card .mapview { --mv-ratio: 4 / 5; }
+  .mv-bar { left: 6px; right: 6px; bottom: 6px; gap: 6px; flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
+  .mv-floors { max-width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; align-self: flex-start; }
+  .mv-floors::-webkit-scrollbar { display: none; }
+  .seg button { font-size: 12.5px; min-height: 32px; padding: 4px 10px; white-space: nowrap; flex: none; }
+  .mv-right { margin-left: 0; justify-content: space-between; }
+  .mv-follow { font-size: 12.5px; min-height: 32px; padding: 4px 10px; white-space: nowrap; }
+  .mv-hint { font-size: 11px; padding: 3px 8px; left: 6px; top: 6px; max-width: calc(100% - 12px); animation-delay: 3s; }
+  .mv-floor { font-size: 11.5px; padding: 2px 7px; }
+  .mv-floor.on { font-size: 13px; padding: 3px 9px; }
+  .mv-area { font-size: 11.5px; padding: 1px 6px; }
+  .mv-exit b { font-size: 12px; padding: 1px 7px; }
+  .mv-exit-sm b { font-size: 11px; padding: 0 5px; }
+  .stats { gap: 8px; }
+  .stat { padding: 10px 4px; }
+  .stat b { font-size: 24px; }
+  .stat span { font-size: 12px; white-space: nowrap; }
+}
