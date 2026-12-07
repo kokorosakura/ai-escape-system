@@ -1,6 +1,6 @@
 # AI智能運算逃生系統（MVP 原型）
 
-114 學年度第 2 學期 資訊管理學系專題 B04 組（許坤瓏、關秉程）
+115 學年度 資訊管理學系專題 B04 組（許坤瓏、關秉程）
 
 應用場域：**台北車站**（B1 地下連通層／Y、Z、K 區地下街、B2 板南線大廳、B3 板南線月台、B4 淡水信義線月台，共 41 個地面出口）。
 台北車站的 3D 模型與拓樸資料來自本組組員製作的 **SafePath**（`web/models/taipei_station.glb`、`server/stations/safepath_topology.json`），

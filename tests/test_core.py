@@ -246,6 +246,42 @@ class ApiTest(unittest.TestCase):
         self.post("/api/hazard", {"node": "D3", "level": "auto"})
         self.assertIn("D3", self.get("/api/state")["hazards"])
 
+    def test_preset_fire_persists_until_reset(self):
+        """情境預設的火災不能在展示講解途中自己消失（模擬感測器持續回報）"""
+        from server.app import PRESET_HOLD_S
+        self.post("/api/reset", {})
+        self.post("/api/preset", {"name": "fire"})
+        now = time.time()
+        self.engine.tick(now=now + 120)          # 兩分鐘後
+        self.assertEqual(self.engine.hazards()["D3"]["level"], "danger")
+        self.engine.tick(now=now + PRESET_HOLD_S + 200)   # 超過最長持續時間才自然逾時
+        self.assertNotIn("D3", self.engine.hazards())
+        self.post("/api/preset", {"name": "fire"})
+        self.post("/api/reset", {})
+        self.engine.tick(now=time.time() + 60)
+        self.assertNotIn("D3", self.engine.hazards())
+
+    def test_real_sensor_still_times_out(self):
+        """一般感測資料的 30 秒離線判定（容錯機制）維持不變"""
+        self.post("/api/reset", {})
+        self.post("/api/sensor", [
+            {"node": "D3", "sensor": "camera", "values": {"fire_conf": 0.9}},
+            {"node": "D3", "sensor": "smoke", "values": {"obscuration": 10}},
+        ])
+        self.assertEqual(self.engine.hazards()["D3"]["level"], "danger")
+        self.engine.tick(now=time.time() + 60)
+        self.assertNotIn("D3", self.engine.hazards())
+        self.assertIn("camera", self.engine.fused["D3"]["offline"])
+
+    def test_offline_toggle_without_change_keeps_version(self):
+        self.post("/api/admin/offline", {"on": False})
+        v = self.get("/api/health")["version"]
+        self.post("/api/admin/offline", {"on": False})
+        self.assertEqual(self.get("/api/health")["version"], v)
+
+    def test_scenarios_endpoint(self):
+        self.assertTrue(self.get("/api/scenarios"))
+
     def test_offline_mode_503(self):
         self.post("/api/admin/offline", {"on": True})
         try:

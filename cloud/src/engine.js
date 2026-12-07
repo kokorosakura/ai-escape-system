@@ -14,6 +14,7 @@ import MAP from "./station.json";
 const SESSION_TTL = 90;      // 秒；超過未回報的使用者不計入出口負載
 const WATCHDOG_MS = 5000;    // 感測器逾時檢查週期
 const MAX_EVENTS = 2000;
+const PRESET_HOLD_S = 1800;  // 情境預設的模擬感測器持續回報最長 30 分鐘（展示講解途中火災不會自己消失）
 
 const SCENARIO_PRESETS = {
   fire: [["D3", "camera", { fire_conf: 0.86, smoke_conf: 0.7, person_count: 30 }],
@@ -43,13 +44,18 @@ export class Engine extends DurableObject {
       log_id INTEGER PRIMARY KEY AUTOINCREMENT, ts_minute INTEGER NOT NULL, from_node TEXT NOT NULL,
       target_node TEXT, mode TEXT, computed_by TEXT, eta_s REAL)`);
     this.sql.exec("CREATE INDEX IF NOT EXISTS idx_route_min ON route_log(ts_minute)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)");
     this.graph = EscapeGraph.buildGraph(MAP);
     this.readings = {};        // node -> {sensor_type: reading}
     this.fused = {};           // node -> fusion result
     this.manual = {};          // node -> {level, type, note}（level=null 代表人工解除）
     this.manualDensity = {};
     this.sessions = new Map(); // 匿名 session -> [target, ts]
-    this.version = Math.floor(Date.now() / 1000) % 100000 * 10 + 1;  // 實例重啟後版本號不會倒退成舊值
+    this.held = new Map();     // "node|sensor" -> 開始時間：情境預設的模擬感測器，視為持續回報直到重置
+    // 版本號存在 Durable Object 的 SQLite：實例被回收重啟後接著往上加（+1 讓還開著的頁面重新同步），不會亂跳
+    const row = this.sql.exec("SELECT v FROM kv WHERE k = 'version'").toArray()[0];
+    this.version = (row ? parseInt(row.v, 10) || 0 : 0) + 1;
+    this.saveVersion();
     this.offline = false;
     this.waiters = new Set();
     this.cache = new Map();
@@ -95,8 +101,12 @@ export class Engine extends DurableObject {
       elevators_enabled: this.elevatorsEnabled(hz), exit_load: this.exitLoad(), sensors, offline: this.offline,
     };
   }
+  saveVersion() {
+    this.sql.exec("INSERT INTO kv(k, v) VALUES ('version', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", String(this.version));
+  }
   bump(reason) {
     this.version += 1;
+    this.saveVersion();
     this.cache.clear();
     this.waiters.forEach(w => w());
     this.waiters.clear();
@@ -116,7 +126,8 @@ export class Engine extends DurableObject {
   }
 
   /* ---------- 感測 ---------- */
-  async ingestMany(items) {
+  // hold=true（情境預設）：模擬感測器持續回報，直到重置、被真實讀值取代或滿 PRESET_HOLD_S；一般讀值仍 30 秒逾時
+  async ingestMany(items, hold = false) {
     for (const it of items) {
       if (!(it.node in this.graph.nodes)) throw new HttpError(404, `not found: '${it.node}'`);
       if (!["camera", "smoke", "temp"].includes(it.sensor)) throw new HttpError(400, "sensor 必須為 camera / smoke / temp");
@@ -129,6 +140,7 @@ export class Engine extends DurableObject {
       const byType = this.readings[it.node] = this.readings[it.node] || {};
       const cur = byType[it.sensor];
       if (!cur || cur.ts <= ts) byType[it.sensor] = rec;   // 補傳的舊資料不覆蓋較新的讀值
+      if (hold) this.held.set(`${it.node}|${it.sensor}`, now()); else this.held.delete(`${it.node}|${it.sensor}`);
       if (!touched.includes(it.node)) touched.push(it.node);
     }
     touched.forEach(n => this.refuse(n));
@@ -149,11 +161,20 @@ export class Engine extends DurableObject {
     if (offChanged && nw.offline.length) this.logEvent("device", `${this.graph.nodes[node].name} 感測器離線：${nw.offline.join(",")}`);
     if (lvChanged || densChanged || offChanged) this.bump(`感測更新 ${this.graph.nodes[node].name}`);
   }
-  async alarm() {
-    Object.keys(this.readings).forEach(n => this.refuse(n));
-    // 仍有尚未逾時的讀值才繼續排程
+  keepalive() {
     const t = now();
-    const live = Object.values(this.readings).some(r => Object.values(r).some(v => t - v.ts <= 40));
+    for (const [key, since] of this.held) {
+      const [node, sensor] = key.split("|");
+      const rec = this.readings[node] && this.readings[node][sensor];
+      if (!rec || t - since > PRESET_HOLD_S) this.held.delete(key); else rec.ts = t;
+    }
+  }
+  async alarm() {
+    this.keepalive();
+    Object.keys(this.readings).forEach(n => this.refuse(n));
+    // 還有模擬感測器在回報、或有尚未逾時的讀值，才繼續排程
+    const t = now();
+    const live = this.held.size > 0 || Object.values(this.readings).some(r => Object.values(r).some(v => t - v.ts <= 40));
     if (live) await this.ctx.storage.setAlarm(Date.now() + WATCHDOG_MS);
   }
 
@@ -170,10 +191,11 @@ export class Engine extends DurableObject {
   }
   setDensity(node, dens) {
     if (dens == null) delete this.manualDensity[node]; else this.manualDensity[node] = Number(dens);
-    this.bump(`人流密度 ${node} = ${dens}`);
+    this.bump(`人流密度 ${(this.graph.nodes[node] || {}).name || node} = ${dens}`);
   }
   reset() {
     this.readings = {}; this.fused = {}; this.manual = {}; this.manualDensity = {};
+    this.held.clear();
     this.sessions.clear();
     this.bump("系統重置");
   }
@@ -247,6 +269,11 @@ export class Engine extends DurableObject {
     }
     if (path === "/api/export/heatmap") return json(this.heatmap(parseInt(q.minutes || "60", 10), parseInt(q.k || "5", 10)));
     if (path === "/api/session") return json({ sid: crypto.randomUUID().replace(/-/g, "") });
+    if (path === "/api/scenarios") {
+      // 與本機版相同：回傳模擬情境名稱（模擬本身在瀏覽器內執行）
+      const sc = (MAP.meta && MAP.meta.scenarios) || {};
+      return json(Object.fromEntries(Object.entries(sc).map(([k, v]) => [k, v.name])));
+    }
     return json({ error: "unknown endpoint" }, 404);
   }
 
@@ -267,13 +294,16 @@ export class Engine extends DurableObject {
     if (path === "/api/preset") {
       const p = PRESETS[body.name];
       if (!p) throw new HttpError(404, `not found: '${body.name}'`);
-      await this.ingestMany(p.map(([node, sensor, values]) => ({ node, sensor, values: Object.assign({}, values) })));
+      await this.ingestMany(p.map(([node, sensor, values]) => ({ node, sensor, values: Object.assign({}, values) })), true);
       return json({ ok: true, version: this.version });
     }
     if (path === "/api/admin/offline") {
-      this.offline = !!body.on;
-      this.logEvent("system", this.offline ? "模擬核心伺服器斷線" : "核心伺服器恢復連線");
-      this.bump("offline 切換");
+      const on = !!body.on;
+      if (on !== this.offline) {   // 狀態沒變就不更新版本號（展示模式每一步都會送一次「恢復」）
+        this.offline = on;
+        this.logEvent("system", on ? "模擬核心伺服器斷線" : "核心伺服器恢復連線");
+        this.bump(on ? "模擬斷線" : "恢復連線");
+      }
       return json({ ok: true, offline: this.offline });
     }
     if (path === "/api/simulate") return json({ error: "雲端版的疏散模擬在瀏覽器內執行，請使用模擬實驗頁面" }, 404);

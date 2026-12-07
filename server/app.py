@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(ROOT, "web")
 SESSION_TTL = 90          # 秒；超過未回報的使用者不計入出口負載
 LOAD_EPOCH_S = 2          # 出口負載快照更新週期
+PRESET_HOLD_S = 1800      # 情境預設的模擬感測器持續回報最長 30 分鐘（展示講解途中火災不會自己消失）
 
 
 class Engine:
@@ -39,6 +40,7 @@ class Engine:
         self.fused = {}         # node -> fusion result
         self.manual = {}        # node -> {"level":..., "type":...}（level=None 代表人工解除）
         self.manual_density = {}
+        self.held = {}          # (node, sensor_type) -> 開始時間：情境預設的模擬感測器，視為持續回報直到重置
         self.sessions = {}      # 匿名 session -> (target, ts)
         self.version = 1
         self.offline = False    # 模擬核心伺服器斷線（展示降級模式）
@@ -107,8 +109,11 @@ class Engine:
     def ingest(self, node, stype, values, sensor_id=None):
         self.ingest_many([{"node": node, "sensor": stype, "values": values, "sensor_id": sensor_id}])
 
-    def ingest_many(self, items):
-        """同一批次的讀值先全部寫入，再對受影響節點各做一次融合（避免中間狀態被推播）"""
+    def ingest_many(self, items, hold=False):
+        """同一批次的讀值先全部寫入，再對受影響節點各做一次融合（避免中間狀態被推播）
+
+        hold=True（情境預設）：這些模擬感測器會持續回報同一讀值，直到重置、被真實讀值取代或滿 PRESET_HOLD_S。
+        一般感測資料仍照常在 30 秒沒更新後判定離線（容錯機制不變）。"""
         touched = []
         for it in items:
             node, stype = it["node"], it["sensor"]
@@ -127,6 +132,10 @@ class Engine:
                 cur = self.readings.setdefault(node, {}).get(stype)
                 if cur is None or cur["ts"] <= ts:   # 補傳的舊資料不覆蓋較新的讀值
                     self.readings[node][stype] = rec
+                if hold:
+                    self.held[(node, stype)] = time.time()
+                else:
+                    self.held.pop((node, stype), None)   # 真實讀值進來，取代模擬感測器
                 if node not in touched:
                     touched.append(node)
             for node in touched:
@@ -149,13 +158,27 @@ class Engine:
         if lv_changed or dens_changed or off_changed:
             self.bump(f"感測更新 {self.graph['nodes'][node]['name']}")
 
+    def keepalive(self, now=None):
+        """情境預設的模擬感測器「持續回報」：更新讀值時間戳；超過 PRESET_HOLD_S 就停止，讓它自然逾時"""
+        now = now or time.time()
+        for (node, stype), since in list(self.held.items()):
+            rec = self.readings.get(node, {}).get(stype)
+            if rec is None or now - since > PRESET_HOLD_S:
+                del self.held[(node, stype)]
+            else:
+                rec["ts"] = now
+
+    def tick(self, now=None):
+        """每 5 秒一次：模擬感測器回報＋檢查感測器是否逾時離線（容錯機制）"""
+        with self.lock:
+            self.keepalive(now)
+            for n in list(self.readings):
+                self._refuse(n, now)
+
     def watchdog(self):
-        """每 5 秒檢查感測器是否逾時離線（容錯機制）"""
         while True:
             time.sleep(5)
-            with self.lock:
-                for n in list(self.readings):
-                    self._refuse(n)
+            self.tick()
 
     def flusher(self):
         while True:
@@ -199,6 +222,7 @@ class Engine:
             self.fused.clear()
             self.manual.clear()
             self.manual_density.clear()
+            self.held.clear()
             self.sessions.clear()
             self.db.clear_all_danger()
             self.bump("系統重置")
@@ -346,13 +370,15 @@ def make_handler(engine):
                 return self._send(200, {"ok": True, "version": engine.version})
             if path == "/api/preset":
                 name = body["name"]
-                engine.ingest_many([{"node": n, "sensor": st, "values": dict(v)} for n, st, v in engine.presets[name]])
+                engine.ingest_many([{"node": n, "sensor": st, "values": dict(v)} for n, st, v in engine.presets[name]], hold=True)
                 return self._send(200, {"ok": True, "version": engine.version})
             if path == "/api/admin/offline":
-                engine.offline = bool(body.get("on"))
-                engine.db.log_event("system", "模擬核心伺服器斷線" if engine.offline else "核心伺服器恢復連線")
-                with engine.lock:
-                    engine.bump("offline 切換")
+                on = bool(body.get("on"))
+                if on != engine.offline:   # 狀態沒變就不更新版本號（展示模式每一步都會送一次「恢復」）
+                    engine.offline = on
+                    engine.db.log_event("system", "模擬核心伺服器斷線" if on else "核心伺服器恢復連線")
+                    with engine.lock:
+                        engine.bump("模擬斷線" if on else "恢復連線")
                 return self._send(200, {"ok": True, "offline": engine.offline})
             if path == "/api/simulate":
                 sc = body.get("scenario") or next(iter(engine.scenarios))
